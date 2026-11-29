@@ -752,115 +752,138 @@
         }
 
         // Acceso a la Plataforma mediante Supabase Auth y perfiles protegidos.
+        // Acceso a la Plataforma mediante Supabase Auth y perfiles protegidos.
         function authError(msg) {
             const el = document.getElementById('authError');
-            el.textContent = msg;
+            if (!el) return;
+            el.textContent = msg || '';
             el.classList.toggle('hidden', !msg);
         }
 
         function setAuthBusy(busy) {
-            document.querySelectorAll('#formLogin button[type=submit], #formRegister button[type=submit]').forEach(btn => {
-                btn.disabled = busy;
-                btn.classList.toggle('opacity-60', busy);
-                btn.classList.toggle('cursor-wait', busy);
-            });
+            document
+                .querySelectorAll('#formLogin button[type=submit], #formRegister button[type=submit]')
+                .forEach((btn) => {
+                    btn.disabled = busy;
+                    btn.classList.toggle('opacity-60', busy);
+                    btn.classList.toggle('cursor-wait', busy);
+                });
+        }
+
+        function resetAuthState() {
+            dmCurrentUser = null;
+            dmCurrentProfile = null;
+            dmAuthValidatedUserId = null;
         }
 
         function enter(name, email, profile) {
             dmCurrentProfile = profile || null;
-            document.getElementById('displayUserName').innerText = name || email.split('@')[0];
-            document.getElementById('authOverlay').style.display = 'none';
+            const nameEl = document.getElementById('displayUserName');
+            if (nameEl) {
+                nameEl.innerText = name || (email ? email.split('@')[0] : 'Usuario');
+            }
+            const overlay = document.getElementById('authOverlay');
+            if (overlay) overlay.style.display = 'none';
             authError('');
         }
 
-        // Evita validar dos veces el mismo retorno cuando coinciden INITIAL_SESSION,
-        // SIGNED_IN y la consulta de respaldo getSession().
+        // Evita validar dos veces el mismo retorno de Supabase Auth.
         let dmAuthValidationPromise = null;
         let dmAuthValidatedUserId = null;
+
         async function processAuthenticatedUser(user) {
-            if (!user) return false;
-            if (dmAuthValidatedUserId === user.id && dmCurrentProfile) return true;
-            if (dmAuthValidationPromise) return dmAuthValidationPromise;
-            dmAuthValidationPromise = validateAndEnter(user).then((ok) => {
-                if (ok) dmAuthValidatedUserId = user.id;
-                return ok;
-            }).catch((err) => {
-                document.getElementById('authOverlay').style.display = 'flex';
-                authError('No se pudo completar el acceso: ' + (err?.message || 'error inesperado.'));
+            if (!user) {
+                resetAuthState();
                 return false;
-            }).finally(() => { dmAuthValidationPromise = null; });
+            }
+
+            if (dmAuthValidatedUserId === user.id && dmCurrentProfile) {
+                return true;
+            }
+
+            if (dmAuthValidationPromise) {
+                return dmAuthValidationPromise;
+            }
+
+            dmAuthValidationPromise = validateAndEnter(user)
+                .then((ok) => {
+                    dmAuthValidatedUserId = ok ? user.id : null;
+                    return ok;
+                })
+                .catch((err) => {
+                    console.error('Error inesperado al validar autenticación:', err);
+                    dmAuthValidatedUserId = null;
+                    const overlay = document.getElementById('authOverlay');
+                    if (overlay) overlay.style.display = 'flex';
+                    authError('No se pudo completar el acceso. Intenta nuevamente o comunícate con soporte.');
+                    return false;
+                })
+                .finally(() => {
+                    dmAuthValidationPromise = null;
+                });
+
             return dmAuthValidationPromise;
         }
 
         async function validateAndEnter(user) {
-            if (!user) return false;
-            dmCurrentUser = user;
-            const { data: profile, error } = await dmSupabase
-                .from('profiles').select('id,email,paid_access,plan,paid_until,is_admin')
-                .eq('id', user.id).single();
-            if (error || !profile) {
-                document.getElementById('authOverlay').style.display = 'flex';
-                const detail = error ? ((error.message || 'error sin descripción') + ' | código: ' + (error.code || 'sin código') + ' | estado: ' + (error.status || 'sin estado')) : 'Supabase devolvió un perfil vacío.';
-                authError('Google sí autenticó a ' + (user.email || 'la cuenta') + ', pero DM Energy Studio no pudo validar su fila en profiles. ID autenticado: ' + user.id + '. Detalle: ' + detail);
+            if (!user) {
+                resetAuthState();
                 return false;
             }
 
-            // Leer la fecha global de prueba. Si dm_config no responde o no tiene la fila,
-            // se aplica la fecha de respaldo definida más abajo.
-            let globalConfig = null;
-            try {
-                const { data, error: configError } = await dmSupabase
-                    .from('dm_config').select('valor').eq('clave', 'prueba_hasta').maybeSingle();
-                if (!configError) globalConfig = data;
-            } catch (configFetchError) {
-                console.warn('No se pudo leer dm_config; se usará la fecha de respaldo.', configFetchError);
+            dmCurrentUser = user;
+
+            const { data: profile, error } = await dmSupabase
+                .from('profiles')
+                .select('id,email,paid_access,plan,paid_until,is_admin')
+                .eq('id', user.id)
+                .maybeSingle();
+
+            if (error || !profile) {
+                console.error('Error o perfil inexistente en Supabase para usuario:', user.id, error);
+                dmAuthValidatedUserId = null;
+                const overlay = document.getElementById('authOverlay');
+                if (overlay) overlay.style.display = 'flex';
+                authError(
+                    'Tu cuenta autenticó correctamente, pero aún no tiene un perfil activo en DM Energy Studio. Solicita activación por WhatsApp o contacta soporte.'
+                );
+                return false;
             }
 
-            // Fecha única para todos los usuarios. Se acepta ISO y formatos habituales
-            // que Supabase/Postgres puede devolver; las fechas sin zona se interpretan en Perú.
-            function parseTrialDate(value) {
-                if (value == null || value === '') return null;
-                const raw = String(value).trim();
-                const candidates = [raw, raw.replace(' ', 'T')];
-                for (let candidate of candidates) {
-                    candidate = candidate.replace(/([+-]\d{2})$/, '$1:00');
-                    let parsed = new Date(candidate);
-                    if (!Number.isNaN(parsed.getTime())) return parsed;
-                }
-                let match = raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?$/);
-                if (match) {
-                    const [, y, mo, d, h='23', mi='59', sec='59'] = match;
-                    return new Date(`${y}-${mo}-${d}T${h}:${mi}:${sec}-05:00`);
-                }
-                match = raw.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})(?:[ ,T]+(\d{2}):(\d{2})(?::(\d{2}))?)?$/);
-                if (match) {
-                    const [, d, mo, y, h='23', mi='59', sec='59'] = match;
-                    return new Date(`${y}-${mo.padStart(2,'0')}-${d.padStart(2,'0')}T${h}:${mi}:${sec}-05:00`);
-                }
-                return null;
-            }
-
+            // La fecha de prueba global (dm_config.prueba_hasta) ya no controla
+            // el inicio de sesión. El acceso se determina por el perfil, el pago o administración.
             const now = new Date();
-            const configuredTrialEnd = parseTrialDate(globalConfig?.valor);
-            // Respaldo hasta el 20 de noviembre de 2026, 23:59:59 hora de Perú.
-            // Si la fila de dm_config contiene una fecha vieja o ilegible, no bloquea el acceso.
-            const fallbackTrialEnd = new Date('2026-11-20T23:59:59-05:00');
-            const globalTrialEnd = configuredTrialEnd && configuredTrialEnd > fallbackTrialEnd
-                ? configuredTrialEnd : fallbackTrialEnd;
-            const trialValid = now <= globalTrialEnd;
-            const paidDateValid = !profile.paid_until || new Date(profile.paid_until + 'T23:59:59');
-            const paidValid = profile.paid_access === true && (!profile.paid_until || paidDateValid >= now);
+            let paidUntilValid = true;
+
+            if (profile.paid_until) {
+                const paidUntilText = String(profile.paid_until).trim();
+                const paidUntilDate = /^\d{4}-\d{2}-\d{2}$/.test(paidUntilText)
+                    ? new Date(`${paidUntilText}T23:59:59-05:00`)
+                    : new Date(paidUntilText);
+
+                paidUntilValid = !Number.isNaN(paidUntilDate.getTime()) && paidUntilDate >= now;
+            }
+
+            const paidValid = profile.paid_access === true && paidUntilValid;
             const isAdmin = profile.is_admin === true;
-            const allowed = isAdmin || trialValid || paidValid;
+            const allowed = isAdmin || paidValid;
 
             if (!allowed) {
-                document.getElementById('authOverlay').style.display = 'flex';
-                authError('La prueba gratuita global terminó el ' + globalTrialEnd.toLocaleString('es-PE') + '. Para activar el acceso completo, solicita el pago único por WhatsApp.');
+                const overlay = document.getElementById('authOverlay');
+                if (overlay) overlay.style.display = 'flex';
+                authError(
+                    'Tu cuenta está registrada, pero todavía no tiene el acceso activado. Solicita la activación del pago único por WhatsApp.'
+                );
                 return false;
             }
 
-            const name = user.user_metadata?.full_name || user.user_metadata?.name || user.email.split('@')[0];
+            const name =
+                user.user_metadata?.full_name ||
+                user.user_metadata?.name ||
+                (user.email ? user.email.split('@')[0] : 'Usuario');
+
             enter(name, user.email, profile);
+            dmAuthValidatedUserId = user.id;
             return true;
         }
 
