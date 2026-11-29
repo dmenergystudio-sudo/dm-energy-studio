@@ -901,11 +901,13 @@
             } finally { setAuthBusy(false); }
         }
 
-        function buildWhatsAppPaymentUrl(email, name) {
-            const phone = '51912355741';
-            const userInfo = name ? `${name} (${email || ''})` : (email || 'Nuevo usuario');
-            const text = `Hola, acabo de registrarme en DM Energy Studio (${userInfo}) y deseo gestionar el pago para activar mi acceso.`;
-            return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+        function buildRegisterWhatsAppUrl(email, name) {
+            const phone = CONFIG?.WHATSAPP || '51912355741';
+            const cleanEmail = (email || '').trim();
+            const cleanName = (name || '').trim();
+            const details = [cleanName, cleanEmail].filter(Boolean).join(' - ') || 'Nuevo usuario';
+            const message = `Hola, me acabo de registrar en DM Energy Studio (${details}) y deseo gestionar el pago para activar mi acceso.`;
+            return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
         }
 
         async function handleRegister(e) {
@@ -927,7 +929,7 @@
                 });
                 if (error) throw error;
 
-                const whatsappUrl = buildWhatsAppPaymentUrl(email, name);
+                const whatsappUrl = buildRegisterWhatsAppUrl(email, name);
                 if (whatsappTab && !whatsappTab.closed) {
                     whatsappTab.location.href = whatsappUrl;
                 } else {
