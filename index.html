@@ -901,6 +901,13 @@
             } finally { setAuthBusy(false); }
         }
 
+        function buildWhatsAppPaymentUrl(email, name) {
+            const phone = '51912355741';
+            const userInfo = name ? `${name} (${email || ''})` : (email || 'Nuevo usuario');
+            const text = `Hola, acabo de registrarme en DM Energy Studio (${userInfo}) y deseo gestionar el pago para activar mi acceso.`;
+            return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+        }
+
         async function handleRegister(e) {
             e.preventDefault();
             authError(''); setAuthBusy(true);
@@ -910,18 +917,32 @@
                 const email = e.target.querySelector('input[type="email"]').value.trim().toLowerCase();
                 const password = document.getElementById('regPasswordInput').value;
                 if (password.length < 6) throw new Error('La contraseña debe tener al menos 6 caracteres.');
+
+                // Abrir la pestaña desde el clic del usuario para evitar bloqueos del navegador.
+                const whatsappTab = window.open('about:blank', '_blank');
+
                 const { data, error } = await dmSupabase.auth.signUp({
                     email, password,
                     options: { data: { full_name: name } }
                 });
                 if (error) throw error;
+
+                const whatsappUrl = buildWhatsAppPaymentUrl(email, name);
+                if (whatsappTab && !whatsappTab.closed) {
+                    whatsappTab.location.href = whatsappUrl;
+                } else {
+                    window.location.href = whatsappUrl;
+                    return;
+                }
+
                 if (data.session && data.user) {
                     await validateAndEnter(data.user);
                 } else {
-                    authError('Cuenta creada. Revisa tu correo y confirma el registro para poder iniciar sesión.');
+                    authError('Cuenta creada. Revisa tu correo y confirma el registro. Se abrió WhatsApp para gestionar la activación del acceso.');
                     switchAuthTab('login');
                 }
             } catch (err) {
+                if (typeof whatsappTab !== 'undefined' && whatsappTab && !whatsappTab.closed) whatsappTab.close();
                 authError(err.message || 'No se pudo crear la cuenta.');
             } finally { setAuthBusy(false); }
         }
