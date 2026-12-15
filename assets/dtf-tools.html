@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es" class="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Herramientas DTF | DM Energy Studio</title>
+<script src="https://cdn.tailwindcss.com"></script><script>tailwind.config = {darkMode:'class',theme:{extend:{colors:{darkBg:'#0b0f19',darkPanel:'#111827',darkCard:'#1f2937',neonCyan:'#06b6d4',neonPurple:'#a855f7',neonPink:'#ec4899'}}}};</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 3px;
+        }::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }.glass-card {
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }.neon-glow-cyan {
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+        }.dropdown-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }.dropdown-content.open {
+            max-height: 1200px;
+            transition: max-height 0.4s ease-in;
+        }.metro-shell{width:100%;max-width:1500px;margin:0 auto;color:#e5e7eb}.metro-panel{background:rgba(17,24,39,.92);border:1px solid rgba(6,182,212,.22);border-radius:14px;padding:14px}.metro-control{background:#0b1220;border:1px solid #374151;color:#f9fafb;border-radius:8px;padding:8px 10px;width:100%;min-width:0}.metro-btn{border:1px solid #155e75;background:#083344;color:#67e8f9;border-radius:8px;padding:9px 12px;font-size:12px;font-weight:700;transition:.15s}.metro-btn:hover{background:#164e63}.metro-btn.primary{background:#0891b2;color:#fff;border-color:#06b6d4}.metro-btn.pink{background:#831843;color:#fbcfe8;border-color:#be185d}.metro-btn.gray{background:#1f2937;color:#e5e7eb;border-color:#4b5563}.metro-grid{display:grid;grid-template-columns:minmax(230px,290px) minmax(0,1fr);gap:14px;align-items:start}.metro-workarea{background:#090e18;border:1px solid #263244;border-radius:12px;padding:14px;min-height:420px;overflow:auto;display:flex;justify-content:center;align-items:flex-start}#metroCanvas{display:block;max-width:100%;height:auto;box-shadow:0 8px 30px #0009;touch-action:none;cursor:crosshair}.metro-stat{background:#0b1220;border:1px solid #263244;border-radius:9px;padding:10px}.metro-muted{font-size:11px;color:#9ca3af}.metro-thumb{width:54px;height:54px;object-fit:contain;background:#111827;border:1px solid #374151;border-radius:6px}.we-shell{width:100%;max-width:1500px;margin:0 auto;color:#e5e7eb}.we-panel{background:rgba(17,24,39,.94);border:1px solid rgba(6,182,212,.24);border-radius:14px;padding:14px}.we-control{background:#0b1220;border:1px solid #374151;color:#f9fafb;border-radius:8px;padding:9px 10px;width:100%}.we-btn{border:1px solid #155e75;background:#083344;color:#67e8f9;border-radius:8px;padding:9px 12px;font-size:12px;font-weight:700}.we-btn.primary{background:#0891b2;color:white}.we-btn.pink{background:#831843;color:#fbcfe8;border-color:#be185d}.we-btn.gray{background:#1f2937;color:#e5e7eb;border-color:#4b5563}.we-grid{display:grid;grid-template-columns:minmax(250px,320px) minmax(0,1fr);gap:14px;align-items:start}.we-muted{font-size:11px;color:#9ca3af}.we-label{display:block;font-size:12px;color:#d1d5db;margin-bottom:7px}.we-note,.we-status{background:#0b1220;border:1px solid #263244;border-radius:9px;padding:10px}.we-status{font-size:12px;color:#a5f3fc}.we-preview{min-height:420px;display:flex;justify-content:center;align-items:center;overflow:auto;border:1px solid #263244;border-radius:12px;padding:10px;background-color:#111827;background-image:linear-gradient(45deg,#263244 25%,transparent 25%),linear-gradient(-45deg,#263244 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#263244 75%),linear-gradient(-45deg,transparent 75%,#263244 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0}.we-preview canvas{display:block;max-width:100%;height:auto;max-height:72vh;object-fit:contain}@media(max-width:850px){.we-grid{grid-template-columns:1fr}.we-preview{min-height:300px}}.qf-shell{width:100%;max-width:1500px;margin:0 auto;color:#e5e7eb}.qf-panel{background:rgba(17,24,39,.94);border:1px solid rgba(6,182,212,.24);border-radius:14px;padding:14px}.qf-control{background:#0b1220;border:1px solid #374151;color:#f9fafb;border-radius:8px;padding:9px 10px;width:100%}.qf-btn{border:1px solid #155e75;background:#083344;color:#67e8f9;border-radius:8px;padding:10px 13px;font-size:12px;font-weight:700}.qf-btn.primary{background:#0891b2;color:white}.qf-btn.pink{background:#831843;color:#fbcfe8;border-color:#be185d}.qf-btn:disabled{opacity:.45;cursor:not-allowed}.qf-muted{font-size:11px;color:#9ca3af}.qf-preview{min-height:420px;display:flex;justify-content:center;align-items:center;overflow:auto;border:1px solid #263244;border-radius:12px;padding:12px;background-color:#111827;background-image:linear-gradient(45deg,#263244 25%,transparent 25%),linear-gradient(-45deg,#263244 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#263244 75%),linear-gradient(-45deg,transparent 75%,#263244 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0}.qf-preview img{display:block;max-width:100%;max-height:68vh;object-fit:contain}.qf-status{background:#0b1220;border:1px solid #263244;border-radius:9px;padding:10px;font-size:12px;color:#a5f3fc}@media(max-width:850px){.qf-preview{min-height:300px}}.vz-shell{width:100%;max-width:1500px;margin:0 auto;color:#e5e7eb}.vz-panel{background:rgba(17,24,39,.94);border:1px solid rgba(168,85,247,.28);border-radius:14px;padding:14px}.vz-control{background:#0b1220;border:1px solid #374151;color:#f9fafb;border-radius:8px;padding:9px 10px;width:100%}.vz-btn{border:1px solid #6b21a8;background:#3b0764;color:#e9d5ff;border-radius:8px;padding:10px 13px;font-size:12px;font-weight:700}.vz-btn.primary{background:#7e22ce;color:white;border-color:#a855f7}.vz-btn.cyan{background:#083344;color:#67e8f9;border-color:#155e75}.vz-btn:disabled{opacity:.45;cursor:not-allowed}.vz-muted{font-size:11px;color:#9ca3af}.vz-stage{min-height:430px;display:flex;justify-content:center;align-items:center;overflow:auto;border:1px solid #374151;border-radius:12px;padding:12px;background-color:#111827;background-image:linear-gradient(45deg,#263244 25%,transparent 25%),linear-gradient(-45deg,#263244 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#263244 75%),linear-gradient(-45deg,transparent 75%,#263244 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0}.vz-stage svg{display:block;max-width:100%;max-height:68vh;width:auto;height:auto}.vz-stage img{display:block;max-width:100%;max-height:68vh;object-fit:contain}.vz-status{background:#0b1220;border:1px solid #374151;border-radius:9px;padding:10px;font-size:12px;color:#e9d5ff}@media(max-width:850px){.vz-stage{min-height:300px}}.md-shell{width:100%;max-width:1500px;margin:0 auto;color:#e5e7eb}.md-panel{background:rgba(17,24,39,.94);border:1px solid rgba(6,182,212,.24);border-radius:14px;padding:14px}.md-control{background:#0b1220;border:1px solid #374151;color:#f9fafb;border-radius:8px;padding:9px 10px;width:100%;min-width:0}.md-btn{border:1px solid #155e75;background:#083344;color:#67e8f9;border-radius:8px;padding:9px 12px;font-size:12px;font-weight:700}.md-btn.primary{background:#0891b2;color:white}.md-btn.pink{background:#831843;color:#fbcfe8;border-color:#be185d}.md-btn.gray{background:#1f2937;color:#e5e7eb;border-color:#4b5563}.md-grid{display:grid;grid-template-columns:minmax(250px,320px) minmax(0,1fr);gap:14px;align-items:start}.md-stage{background:radial-gradient(ellipse at center,#202b3c,#090e18 72%);border:1px solid #263244;border-radius:12px;padding:12px;display:flex;justify-content:center;align-items:center;min-height:480px;overflow:auto}.md-stage canvas{display:block;width:100%;max-width:900px;height:auto;touch-action:none}.md-muted{font-size:11px;color:#9ca3af}@media(max-width:850px){.md-grid{grid-template-columns:1fr}.md-stage{min-height:320px;padding:6px}}.ps-shell{width:100%;max-width:1450px;margin:0 auto;color:#e5e7eb}.ps-panel{background:rgba(17,24,39,.92);border:1px solid rgba(6,182,212,.22);border-radius:14px;padding:14px}.ps-control{background:#0b1220;border:1px solid #374151;color:#f9fafb;border-radius:8px;padding:9px 10px;width:100%;min-width:0}.ps-btn{border:1px solid #155e75;background:#083344;color:#67e8f9;border-radius:8px;padding:10px 13px;font-size:12px;font-weight:700;transition:.15s}.ps-btn:hover{background:#164e63}.ps-btn.primary{background:#0891b2;color:#fff;border-color:#06b6d4}.ps-btn.pink{background:#831843;color:#fbcfe8;border-color:#be185d}.ps-btn.gray{background:#1f2937;color:#e5e7eb;border-color:#4b5563}.ps-grid{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:14px;align-items:start}.ps-preview{min-height:440px;background-color:#111827;background-image:linear-gradient(45deg,#1f2937 25%,transparent 25%),linear-gradient(-45deg,#1f2937 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1f2937 75%),linear-gradient(-45deg,transparent 75%,#1f2937 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0;display:flex;align-items:center;justify-content:center;overflow:auto;border:1px solid #263244;border-radius:12px;padding:18px}.ps-preview img{display:block;max-width:100%;max-height:70vh;object-fit:contain;box-shadow:0 8px 28px #0009}.ps-muted{font-size:11px;color:#9ca3af}@media(max-width:850px){.ps-grid{grid-template-columns:1fr}.ps-preview{min-height:300px}}@media(max-width:850px){.metro-grid{grid-template-columns:1fr}.metro-workarea{min-height:300px;padding:8px}}.ht-shell{width:100%;max-width:1400px;margin:0 auto;color:#e5e7eb}.ht-panel{background:rgba(17,24,39,.9);border:1px solid #374151;border-radius:14px;padding:14px}.ht-label{display:block;font-size:12px;color:#cbd5e1;margin-bottom:5px}.ht-control{width:100%;background:#111827;border:1px solid #4b5563;border-radius:8px;padding:9px;color:#f9fafb;font-size:13px}.ht-btn{padding:9px 13px;border-radius:8px;font-size:12px;font-weight:700;background:#334155;color:white}.ht-btn.primary{background:#0891b2}.ht-btn.pink{background:#be185d}.ht-btn:disabled{opacity:.45;cursor:not-allowed}.ht-preview{min-height:360px;display:flex;align-items:center;justify-content:center;overflow:auto;border:1px solid #374151;border-radius:10px;padding:12px;background-color:#171d2b;background-image:linear-gradient(45deg,#252d3b 25%,transparent 25%),linear-gradient(-45deg,#252d3b 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#252d3b 75%),linear-gradient(-45deg,transparent 75%,#252d3b 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}.ht-preview canvas{max-width:100%;height:auto;max-height:70vh;object-fit:contain;background:transparent}.ht-muted{font-size:11px;color:#9ca3af;line-height:1.5}#appSidebar nav .fa-solid,#appSidebar nav .fa-brands{display:none!important}#appSidebar nav>div:not(#menuRoot)>a{gap:0!important}#menuRoot>div>button,#menuRoot>a{border-color:rgba(71,85,105,.28)!important;background:rgba(15,23,42,.34)!important}#menuRoot>div>button>div span{font-size:11px!important;text-transform:uppercase;letter-spacing:.16em;color:#aab4c5!important}#menuRoot .dropdown-content{border-left-color:rgba(6,182,212,.22)!important}#menuRoot .menu-link{color:#aeb8c8!important;padding:9px 12px!important;margin:2px 0;transition:all .18s ease}#menuRoot .menu-link:hover{color:#fff!important;background:linear-gradient(90deg,rgba(236,72,153,.16),rgba(236,72,153,.035))!important;box-shadow:inset 2px 0 #ec4899}#menuRoot .menu-link.dm-active{color:#fff!important;background:rgba(236,72,153,.12)!important;box-shadow:inset 3px 0 #ec4899}#viewer-content .dm-gallery-search{width:100%;padding:2px;border-radius:13px;background:linear-gradient(100deg,#22d3ee,#d946ef);margin-bottom:16px}#viewer-content .dm-gallery-search input{width:100%;background:#0b1020;color:#fff;border:0;border-radius:11px;padding:12px 15px;outline:none}#viewer-content .dm-gallery-card{position:relative;border:1px solid transparent!important;background:linear-gradient(#0b1020,#0b1020) padding-box,linear-gradient(135deg,#22d3ee,#d946ef) border-box!important;overflow:hidden}#viewer-content .dm-gallery-card:hover{box-shadow:0 0 20px rgba(34,211,238,.18),0 0 25px rgba(217,70,239,.14);transform:translateY(-2px)}#viewer-content .dm-gallery-card .dm-file-name{opacity:0;transition:opacity .18s ease}#viewer-content .dm-gallery-card:hover .dm-file-name{opacity:1}@keyframes dmFade{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}@import url("https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap");#menuRoot>div>button,
+#menuRoot>a{
+  min-height:58px!important;padding:15px 16px!important;border-radius:14px!important;
+  border:1px solid rgba(34,211,238,.22)!important;
+  background:linear-gradient(105deg,rgba(16,28,48,.96),rgba(28,13,39,.88))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 5px 16px rgba(0,0,0,.18)!important;
+  transition:all .22s ease!important;
+}#menuRoot>div>button:hover,#menuRoot>a:hover{
+  border-color:rgba(236,72,153,.72)!important;
+  background:linear-gradient(105deg,rgba(8,48,64,.98),rgba(65,15,55,.94))!important;
+  box-shadow:0 0 16px rgba(236,72,153,.18),inset 0 0 18px rgba(34,211,238,.06)!important;
+  transform:translateX(2px);
+}#menuRoot>div>button>div span,
+#menuRoot>a>div span{
+  font-family:"Oxanium",sans-serif!important;font-size:15px!important;font-weight:800!important;
+  letter-spacing:.105em!important;text-transform:uppercase!important;
+  color:#f1f5f9!important;text-shadow:0 0 12px rgba(34,211,238,.18)!important;
+}#menuRoot .menu-link{
+  display:block!important;position:relative!important;
+  font-family:"Rajdhani",sans-serif!important;font-size:19px!important;
+  line-height:1.15!important;font-weight:700!important;letter-spacing:.025em!important;
+  color:#d8e1ef!important;padding:10px 14px 10px 18px!important;
+  margin:3px 0!important;border-radius:9px!important;
+  border-left:2px solid rgba(34,211,238,.25)!important;
+  background:rgba(8,15,29,.38)!important;
+  transition:all .2s ease!important;
+}#menuRoot .menu-link:hover{
+  color:#fff!important;border-left:3px solid #ec4899!important;
+  background:linear-gradient(90deg,rgba(236,72,153,.22),rgba(34,211,238,.07))!important;
+  text-shadow:0 0 12px rgba(236,72,153,.42)!important;
+  padding-left:22px!important;box-shadow:inset 0 0 16px rgba(236,72,153,.07),0 0 12px rgba(236,72,153,.08)!important;
+}#menuRoot .menu-link.dm-active{
+  color:#fff!important;font-weight:700!important;border-left:4px solid #ec4899!important;
+  background:linear-gradient(90deg,rgba(236,72,153,.25),rgba(34,211,238,.09))!important;
+  text-shadow:0 0 13px rgba(236,72,153,.4)!important;
+  box-shadow:inset 0 0 18px rgba(236,72,153,.08),0 0 13px rgba(236,72,153,.1)!important;
+}#menuRoot .dropdown-content{margin-top:7px!important;margin-bottom:8px!important;padding-left:12px!important;border-left-width:2px!important;border-left-color:rgba(34,211,238,.3)!important}@media(max-width:700px){#menuRoot>div>button,#menuRoot>a{min-height:54px!important;padding:13px!important}#menuRoot>div>button>div span,#menuRoot>a>div span{font-size:14px!important}#menuRoot .menu-link{font-size:18px!important;padding-top:9px!important;padding-bottom:9px!important}}#menuRoot>div>button:hover,#menuRoot>a:hover{
+  border:1px solid #ec4899!important;
+  border-left:4px solid #ec4899!important;
+  background:linear-gradient(90deg,rgba(236,72,153,.16),rgba(9,16,31,.96) 72%)!important;
+  box-shadow:0 0 0 1px rgba(236,72,153,.22),0 3px 10px rgba(0,0,0,.28)!important;
+  transform:translateX(2px)!important;
+}#menuRoot>div>button>div span,#menuRoot>a>div span{
+  text-shadow:none!important;
+}#menuRoot .menu-link{
+  border:1px solid transparent!important;
+  border-left:3px solid rgba(34,211,238,.48)!important;
+  background:rgba(8,15,29,.55)!important;
+  text-shadow:none!important;
+  box-shadow:none!important;
+}#menuRoot .menu-link:hover{
+  color:#fff!important;
+  border:1px solid rgba(236,72,153,.9)!important;
+  border-left:4px solid #ec4899!important;
+  background:linear-gradient(90deg,rgba(236,72,153,.2),rgba(8,15,29,.92))!important;
+  text-shadow:none!important;
+  box-shadow:0 0 0 1px rgba(236,72,153,.18),0 3px 10px rgba(0,0,0,.28)!important;
+  padding-left:22px!important;
+}#menuRoot .menu-link.dm-active{
+  color:#fff!important;
+  border:1px solid rgba(236,72,153,.95)!important;
+  border-left:4px solid #ff3ca6!important;
+  background:linear-gradient(90deg,rgba(236,72,153,.24),rgba(8,15,29,.94))!important;
+  text-shadow:none!important;
+  box-shadow:inset 0 0 0 1px rgba(236,72,153,.1)!important;
+}#viewer-content .dm-gallery-card:hover{
+  box-shadow:0 5px 18px rgba(0,0,0,.38)!important;
+}
+html,body{margin:0;min-height:100%;background:#0b0f19;color:#e5e7eb}
+#viewer-content{width:100%;min-height:100vh;box-sizing:border-box;padding:16px}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="bg-darkBg text-gray-200">
+<main id="viewer-content" class="w-full min-h-screen p-4"></main>
+<script>
+        let psImage = null, psImageName = 'diseño', psOriginalW = 0, psOriginalH = 0;
+        let psRatioLocked = true, psUpdating = false, psLastUnit = 'cm';
+        function renderPersonalizarSize(){
+            const box=document.getElementById('viewer-content');
+            box.className='flex-1 relative flex flex-col items-stretch justify-start p-4 bg-gradient-to-br from-darkBg via-darkCard/20 to-darkBg overflow-y-auto';
+            box.innerHTML=`<div class="ps-shell space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2"><div><h2 class="text-lg font-black text-cyan-300">PERSONALIZAR TAMAÑO</h2><p class="ps-muted">Ajusta tus diseños a medidas exactas para sublimación, DTF y otros trabajos de impresión.</p></div><div class="flex flex-wrap gap-2"><button class="ps-btn gray" onclick="psSaveProject()"><i class="fa-solid fa-floppy-disk mr-1"></i> Guardar proyecto</button><button class="ps-btn" onclick="psOpenProject()"><i class="fa-solid fa-folder-open mr-1"></i> Abrir proyecto</button><button class="ps-btn primary" onclick="psExportPDF()"><i class="fa-solid fa-file-pdf mr-1"></i> Descargar PDF</button><button class="ps-btn pink" onclick="psExportPNG()"><i class="fa-solid fa-image mr-1"></i> Descargar PNG</button></div></div>
+              <div class="ps-grid"><section class="space-y-3">
+                <div class="ps-panel space-y-3"><h3 class="text-sm font-bold text-white"><i class="fa-solid fa-image text-cyan-400 mr-2"></i>Imagen</h3>
+                  <label class="ps-btn block text-center cursor-pointer"><i class="fa-solid fa-cloud-arrow-up mr-2"></i>Subir imagen<input id="psFile" type="file" accept="image/*" class="hidden" onchange="psLoadImage(event)"></label>
+                  <div id="psFileName" class="ps-muted">Todavía no has cargado una imagen.</div>
+                  <div class="grid grid-cols-2 gap-2"><div class="rounded-lg bg-gray-900/70 border border-gray-700 p-2"><div class="ps-muted">Original</div><div id="psOriginalInfo" class="text-sm font-bold text-cyan-300">—</div></div><div class="rounded-lg bg-gray-900/70 border border-gray-700 p-2"><div class="ps-muted">Resultado</div><div id="psOutputInfo" class="text-sm font-bold text-pink-300">—</div></div></div>
+                </div>
+                <div class="ps-panel space-y-3"><h3 class="text-sm font-bold text-white"><i class="fa-solid fa-ruler-combined text-cyan-400 mr-2"></i>Medidas de impresión</h3>
+                  <div><label class="ps-muted block mb-1">Unidad de medida</label><select id="psUnit" class="ps-control" onchange="psUpdateFieldsFromPhysical()"><option value="cm">Centímetros (cm)</option><option value="mm">Milímetros (mm)</option><option value="in">Pulgadas (in)</option><option value="px">Píxeles (px)</option></select></div>
+                  <div class="grid grid-cols-2 gap-2"><div><label class="ps-muted block mb-1">Ancho</label><input id="psWidth" class="ps-control" type="number" min="0.01" step="any" value="20" oninput="psDimensionChanged('w')"></div><div><label class="ps-muted block mb-1">Alto</label><input id="psHeight" class="ps-control" type="number" min="0.01" step="any" value="20" oninput="psDimensionChanged('h')"></div></div>
+                  <label class="flex items-center gap-2 text-xs text-gray-300"><input id="psLock" type="checkbox" checked onchange="psRatioLocked=this.checked" class="accent-cyan-400"> Mantener proporciones</label>
+                  <div><label class="ps-muted block mb-1">Ajuste de la imagen</label><select id="psFit" class="ps-control" onchange="psRefreshOutput()"><option value="fill">Estirar a la medida</option><option value="contain">Ajustar sin deformar</option></select></div>
+                  <div><label class="ps-muted block mb-1">Resolución (DPI)</label><select id="psDpi" class="ps-control" onchange="psRefreshOutput()"><option>72</option><option>96</option><option>150</option><option selected>300</option><option>600</option></select></div>
+                  <div class="flex flex-wrap gap-2"><button class="ps-btn gray" onclick="psPreset(10,15)">10 × 15 cm</button><button class="ps-btn gray" onclick="psPreset(20,30)">20 × 30 cm</button><button class="ps-btn gray" onclick="psPreset(30,40)">30 × 40 cm</button><button class="ps-btn gray" onclick="psPreset(35,45)">35 × 45 cm</button></div>
+                  <p class="ps-muted">La exportación PDF conserva las dimensiones físicas. El PNG se genera con la cantidad de píxeles correspondiente al DPI seleccionado.</p>
+                </div>
+              </section>
+              <section class="ps-panel space-y-3"><div class="flex items-center justify-between gap-2"><h3 class="text-sm font-bold text-white"><i class="fa-solid fa-eye text-cyan-400 mr-2"></i>Vista previa</h3><span id="psStatus" class="ps-muted">Carga una imagen para comenzar</span></div>
+                <div id="psPreview" class="ps-preview"><div class="text-center text-gray-500"><i class="fa-regular fa-image text-5xl mb-3"></i><p class="text-sm">Tu diseño aparecerá aquí</p><p class="ps-muted mt-1">Se conserva el fondo transparente si la imagen lo tiene.</p></div></div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2"><div class="rounded-lg bg-gray-900/70 border border-gray-700 p-2"><div class="ps-muted">Ancho final</div><div id="psFinalW" class="text-sm font-bold">—</div></div><div class="rounded-lg bg-gray-900/70 border border-gray-700 p-2"><div class="ps-muted">Alto final</div><div id="psFinalH" class="text-sm font-bold">—</div></div><div class="rounded-lg bg-gray-900/70 border border-gray-700 p-2"><div class="ps-muted">Píxeles</div><div id="psFinalPx" class="text-sm font-bold">—</div></div><div class="rounded-lg bg-gray-900/70 border border-gray-700 p-2"><div class="ps-muted">Resolución</div><div id="psFinalDpi" class="text-sm font-bold text-cyan-300">300 DPI</div></div></div>
+              </section></div><input id="psProjectFile" type="file" accept="application/json,.json" class="hidden" onchange="psReadProject(event)"></div>`;
+            psRefreshOutput();
+        }
+        function psUnitFactor(){const u=document.getElementById('psUnit')?.value||'cm';return u==='cm'?1/2.54:u==='mm'?1/25.4:u==='in'?1:1/(Number(document.getElementById('psDpi')?.value||300));}
+        function psToIn(v){const u=document.getElementById('psUnit').value;return u==='cm'?v/2.54:u==='mm'?v/25.4:u==='in'?v:v/Number(document.getElementById('psDpi').value||300);}
+        function psFromIn(v){const u=document.getElementById('psUnit').value;return u==='cm'?v*2.54:u==='mm'?v*25.4:u==='in'?v:v*Number(document.getElementById('psDpi').value||300);}
+        function psLoadImage(e){const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{psImage=im;psImageName=f.name.replace(/\.[^.]+$/,'')||'diseño';psOriginalW=im.naturalWidth;psOriginalH=im.naturalHeight;const dpi=Number(document.getElementById('psDpi').value)||300;const win=psOriginalW/dpi,hin=psOriginalH/dpi;document.getElementById('psUnit').value='cm';document.getElementById('psWidth').value=(win*2.54).toFixed(2);document.getElementById('psHeight').value=(hin*2.54).toFixed(2);document.getElementById('psFileName').textContent=f.name;document.getElementById('psOriginalInfo').textContent=psOriginalW+' × '+psOriginalH+' px';document.getElementById('psStatus').textContent='Imagen cargada correctamente';psRefreshOutput();};im.onerror=()=>alert('No se pudo abrir esta imagen.');im.src=r.result;};r.readAsDataURL(f);}
+        function psDimensionChanged(which){if(psUpdating)return;psLastUnit=document.getElementById('psUnit').value;const w=document.getElementById('psWidth'),h=document.getElementById('psHeight');if(psRatioLocked&&psOriginalW&&psOriginalH){psUpdating=true;if(which==='w')h.value=(Number(w.value)*psOriginalH/psOriginalW).toFixed(3);else w.value=(Number(h.value)*psOriginalW/psOriginalH).toFixed(3);psUpdating=false;}psRefreshOutput();}
+        function psUpdateFieldsFromPhysical(){const old=psLastUnit,newU=document.getElementById('psUnit').value,dpi=Number(document.getElementById('psDpi').value)||300;const toIn=(v)=>old==='cm'?v/2.54:old==='mm'?v/25.4:old==='in'?v:v/dpi;const fromIn=(v)=>newU==='cm'?v*2.54:newU==='mm'?v*25.4:newU==='in'?v:v*dpi;const w=document.getElementById('psWidth'),h=document.getElementById('psHeight');w.value=fromIn(toIn(Number(w.value)||0)).toFixed(3);h.value=fromIn(toIn(Number(h.value)||0)).toFixed(3);psLastUnit=newU;psRefreshOutput();}
+        function psPreset(w,h){document.getElementById('psUnit').value='cm';psLastUnit='cm';document.getElementById('psWidth').value=w;document.getElementById('psHeight').value=h;if(psImage&&psRatioLocked){psRatioLocked=false;document.getElementById('psLock').checked=false;}psRefreshOutput();}
+        function psGetDims(){const w=Math.max(.01,Number(document.getElementById('psWidth').value)||1),h=Math.max(.01,Number(document.getElementById('psHeight').value)||1);return {wi:psToIn(w),hi:psToIn(h),dpi:Number(document.getElementById('psDpi').value)||300};}
+        function psRefreshOutput(){const wEl=document.getElementById('psWidth');if(!wEl)return;const d=psGetDims(),pxW=Math.max(1,Math.round(d.wi*d.dpi)),pxH=Math.max(1,Math.round(d.hi*d.dpi));const unit=document.getElementById('psUnit').value;const unitLabel=unit==='in'?'in':unit==='mm'?'mm':unit==='px'?'px':'cm';const f=unit==='cm'?2.54:unit==='mm'?25.4:unit==='in'?1:d.dpi;document.getElementById('psFinalW').textContent=(unit==='px'?pxW:(d.wi*f).toFixed(2))+' '+unitLabel;document.getElementById('psFinalH').textContent=(unit==='px'?pxH:(d.hi*f).toFixed(2))+' '+unitLabel;document.getElementById('psFinalPx').textContent=pxW.toLocaleString()+' × '+pxH.toLocaleString();document.getElementById('psFinalDpi').textContent=d.dpi+' DPI';document.getElementById('psOutputInfo').textContent=pxW+' × '+pxH+' px';const preview=document.getElementById('psPreview');if(psImage){const maxW=Math.max(120,Math.min(600,preview.clientWidth-40)),maxH=Math.max(200,Math.min(580,window.innerHeight*.7)),ratio=Math.min(maxW/pxW,maxH/pxH,1),fit=document.getElementById('psFit')?.value||'fill';preview.innerHTML='';const img=document.createElement('img');img.src=psImage.src;img.style.cssText='width:'+Math.max(1,pxW*ratio)+'px;height:'+Math.max(1,pxH*ratio)+'px;max-width:none;max-height:none;flex:none;object-fit:'+(fit==='contain'?'contain':'fill')+';background:'+(fit==='contain'?'rgba(255,255,255,.07)':'none');preview.appendChild(img);document.getElementById('psStatus').textContent=(d.wi*2.54).toFixed(2)+' × '+(d.hi*2.54).toFixed(2)+' cm';}}
+        function psMakeCanvas(){if(!psImage){alert('Primero carga una imagen.');return null;}const d=psGetDims(),w=Math.max(1,Math.round(d.wi*d.dpi)),h=Math.max(1,Math.round(d.hi*d.dpi));if(w*h>45000000){alert('La exportación supera el límite seguro de 45 megapíxeles. Reduce las medidas o el DPI.');return null;}const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');ctx.clearRect(0,0,w,h);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';if(document.getElementById('psFit')?.value==='contain'){const k=Math.min(w/psImage.naturalWidth,h/psImage.naturalHeight),dw=psImage.naturalWidth*k,dh=psImage.naturalHeight*k;ctx.drawImage(psImage,(w-dw)/2,(h-dh)/2,dw,dh);}else ctx.drawImage(psImage,0,0,w,h);return {canvas:c,d,w,h};}
+        function psDownloadBlob(blob,name){if(!blob){alert('No se pudo crear el archivo.');return;}const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);}
+        function psExportPNG(){const out=psMakeCanvas();if(!out)return;out.canvas.toBlob(async b=>{if(b){try{b=await dmPngDpi(b,out.d.dpi);}catch(e){}}psDownloadBlob(b,psImageName+'-'+out.w+'x'+out.h+'px.png');},'image/png');}
+        function psExportPDF(){const out=psMakeCanvas();if(!out)return;if(!window.jspdf||!window.jspdf.jsPDF){alert('No se pudo cargar el módulo PDF. Comprueba tu conexión a internet.');return;}const doc=new window.jspdf.jsPDF({orientation:out.d.wi>=out.d.hi?'landscape':'portrait',unit:'mm',format:[out.d.wi*25.4,out.d.hi*25.4],compress:true});doc.addImage(out.canvas.toDataURL('image/png'),'PNG',0,0,out.d.wi*25.4,out.d.hi*25.4,undefined,'FAST');doc.save(psImageName+'-'+out.w+'x'+out.h+'px.pdf');}
+        function psSaveProject(){if(!psImage){alert('Carga una imagen antes de guardar.');return;}const d=psGetDims(),data={tool:'DM Energy Studio Personalizar Tamaño',version:1,name:psImageName,image:psImage.src,width:Number(document.getElementById('psWidth').value),height:Number(document.getElementById('psHeight').value),unit:document.getElementById('psUnit').value,dpi:d.dpi,locked:document.getElementById('psLock').checked,fit:document.getElementById('psFit').value};psDownloadBlob(new Blob([JSON.stringify(data)],{type:'application/json'}),psImageName+'-proyecto-personalizar.json');}
+        function psOpenProject(){document.getElementById('psProjectFile').click();}
+        function psReadProject(e){const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.tool!=='DM Energy Studio Personalizar Tamaño'||!d.image)throw Error();const im=new Image();im.onload=()=>{psImage=im;psImageName=d.name||'diseño';psOriginalW=im.naturalWidth;psOriginalH=im.naturalHeight;document.getElementById('psUnit').value=d.unit||'cm';psLastUnit=d.unit||'cm';document.getElementById('psDpi').value=String(d.dpi||300);document.getElementById('psWidth').value=d.width||20;document.getElementById('psHeight').value=d.height||20;document.getElementById('psLock').checked=!!d.locked;psRatioLocked=!!d.locked;document.getElementById('psFit').value=d.fit||'fill';document.getElementById('psFileName').textContent=psImageName;document.getElementById('psOriginalInfo').textContent=psOriginalW+' × '+psOriginalH+' px';psRefreshOutput();};im.src=d.image;}catch(err){alert('No se pudo abrir este proyecto de Personalizar Tamaño.');}};r.readAsText(f);e.target.value='';}
+        // ==================================================================
+
+        // ================= TU METRO DTF: editor integrado =================
+        let metroItems = [];
+        let metroSelected = -1;
+        let metroCanvas = null, metroCtx = null;
+        let metroScale = 12; // píxeles de vista por cm
+        let metroDrag = null;
+        let metroLength = 100;
+        let metroWidth = 60;
+        const cmToPx = cm => cm * metroScale;
+        function renderMetroDTF(){
+            const box=document.getElementById('viewer-content');
+            box.className='flex-1 relative flex flex-col items-stretch justify-start p-4 bg-gradient-to-br from-darkBg via-darkCard/20 to-darkBg overflow-y-auto';
+            box.innerHTML=`<div class="metro-shell space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2"><div><h2 class="text-lg font-black text-cyan-300">TU METRO DTF</h2><p class="metro-muted">Acomoda tus PNG sobre el rollo, calcula el consumo y prepara el archivo de producción.</p></div><div class="flex flex-wrap gap-2"><button class="metro-btn gray" onclick="metroSaveProject()"><i class="fa-solid fa-floppy-disk mr-1"></i> Guardar proyecto</button><button class="metro-btn" onclick="metroLoadProject()"><i class="fa-solid fa-folder-open mr-1"></i> Abrir proyecto</button><button class="metro-btn primary" onclick="metroExportPDF()"><i class="fa-solid fa-file-pdf mr-1"></i> Descargar PDF</button><button class="metro-btn pink" onclick="metroExportPNG()"><i class="fa-solid fa-image mr-1"></i> Exportar PNG</button></div></div>
+              <div class="metro-grid"><section class="space-y-3">
+                <div class="metro-panel space-y-3"><h3 class="text-sm font-bold text-white"><i class="fa-solid fa-ruler-combined text-cyan-400 mr-2"></i>Medidas del rollo</h3>
+                  <div><label class="metro-muted block mb-1">Ancho del rollo (cm)</label><select id="metroWidthPreset" class="metro-control" onchange="metroSetWidth(this.value)"><option value="30">30 cm</option><option value="33">33 cm</option><option value="40">40 cm</option><option value="58">58 cm</option><option value="60" selected>60 cm</option><option value="custom">Personalizado</option></select></div>
+                  <div id="metroCustomWidthWrap" class="hidden"><label class="metro-muted block mb-1">Ancho personalizado (cm)</label><input id="metroCustomWidth" class="metro-control" type="number" min="5" max="150" step="0.1" value="60" onchange="metroApplyCustomWidth()"></div>
+                  <div><label class="metro-muted block mb-1">Longitud de trabajo (cm)</label><input id="metroLength" class="metro-control" type="number" min="10" max="1000" step="1" value="100" onchange="metroSetLength(this.value)"></div>
+                  <div class="grid grid-cols-2 gap-2"><div class="metro-stat"><div class="metro-muted">Ancho</div><div id="metroStatWidth" class="text-lg font-bold text-cyan-300">60 cm</div></div><div class="metro-stat"><div class="metro-muted">Consumo estimado</div><div id="metroStatLength" class="text-lg font-bold text-pink-300">0.00 m</div></div></div>
+                </div>
+                <div class="metro-panel space-y-3"><div class="flex items-center justify-between"><h3 class="text-sm font-bold text-white"><i class="fa-solid fa-images text-cyan-400 mr-2"></i>Diseños</h3><span id="metroCount" class="metro-muted">0 archivos</span></div>
+                  <label class="metro-btn primary block text-center cursor-pointer"><i class="fa-solid fa-cloud-arrow-up mr-1"></i> Añadir PNG / JPG <input id="metroFiles" type="file" accept="image/png,image/jpeg,image/webp" multiple class="hidden" onchange="metroAddFiles(event)"></label>
+                  <p class="metro-muted">Se recomienda PNG con fondo transparente. Puedes añadir varios archivos.</p><div id="metroItemsList" class="space-y-2 max-h-64 overflow-y-auto"></div>
+                  <button class="metro-btn w-full" onclick="metroAutoArrange()"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Acomodar automáticamente</button>
+                </div>
+                <div class="metro-panel space-y-2"><h3 class="text-sm font-bold text-white">Elemento seleccionado</h3><p id="metroSelectionHint" class="metro-muted">Selecciona un diseño en el rollo para editarlo.</p>
+                  <div class="grid grid-cols-2 gap-2"><div><label class="metro-muted">Ancho (cm)</label><input id="metroItemW" class="metro-control" type="number" min="0.5" step="0.1" onchange="metroUpdateSelected('w',this.value)"></div><div><label class="metro-muted">Alto (cm)</label><input id="metroItemH" class="metro-control" type="number" min="0.5" step="0.1" onchange="metroUpdateSelected('h',this.value)"></div></div>
+                  <div><label class="metro-muted">Rotación</label><input id="metroItemRot" class="metro-control" type="range" min="-180" max="180" value="0" oninput="metroUpdateSelected('rot',this.value)"></div>
+                  <div class="grid grid-cols-2 gap-2"><button class="metro-btn gray" onclick="metroDuplicateSelected()">Duplicar</button><button class="metro-btn pink" onclick="metroDeleteSelected()">Eliminar</button></div>
+                </div>
+              </section><section class="metro-panel space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="text-sm font-bold text-white">Área de impresión</h3><p class="metro-muted">Arrastra los diseños para ubicarlos. El fondo cuadriculado es solo una guía y no se exporta.</p></div><div class="metro-muted">Vista previa · escala proporcional</div></div><div class="metro-workarea"><canvas id="metroCanvas" width="720" height="1200"></canvas></div><div class="flex flex-wrap items-center justify-between gap-2"><span id="metroStatus" class="metro-muted">Añade tus diseños para comenzar.</span><button class="metro-btn gray" onclick="metroClearAll()">Vaciar rollo</button></div><p class="metro-muted">Importante: el PDF conserva las dimensiones físicas configuradas. La nitidez final depende de la resolución original de cada imagen.</p></section></div>
+              <input id="metroProjectFile" type="file" accept=".json,application/json" class="hidden" onchange="metroReadProject(event)"></div>`;
+            metroCanvas=document.getElementById('metroCanvas'); metroCtx=metroCanvas.getContext('2d');
+            metroCanvas.addEventListener('pointerdown',metroPointerDown); metroCanvas.addEventListener('pointermove',metroPointerMove); window.addEventListener('pointerup',metroPointerUp,{once:false});
+            metroResizeCanvas(); metroDraw(); metroRenderList();
+        }
+        function metroResizeCanvas(){if(!metroCanvas)return;metroCanvas.width=Math.round(metroWidth*metroScale);metroCanvas.height=Math.max(240,Math.round(metroLength*metroScale));}
+        function metroSetWidth(v){if(v==='custom'){document.getElementById('metroCustomWidthWrap').classList.remove('hidden');metroWidth=Number(document.getElementById('metroCustomWidth').value)||60;}else{document.getElementById('metroCustomWidthWrap').classList.add('hidden');metroWidth=Number(v);}metroResizeCanvas();metroDraw();metroUpdateStats();}
+        function metroApplyCustomWidth(){const v=Math.max(5,Math.min(150,Number(document.getElementById('metroCustomWidth').value)||60));metroWidth=v;metroResizeCanvas();metroDraw();metroUpdateStats();}
+        function metroSetLength(v){metroLength=Math.max(10,Math.min(1000,Number(v)||100));metroResizeCanvas();metroDraw();metroUpdateStats();}
+        function metroAddFiles(e){const files=[...e.target.files];files.forEach(file=>{if(!file.type.startsWith('image/'))return;const reader=new FileReader();reader.onload=ev=>{const im=new Image();im.onload=()=>{const maxW=metroWidth*.9;const w=Math.min(maxW,im.naturalWidth/300*2.54||10);const h=w*im.naturalHeight/im.naturalWidth;metroItems.push({name:file.name,src:ev.target.result,x:1,y:Math.max(1,metroItems.reduce((m,it)=>Math.max(m,it.y+it.h+.5),1)),w,h,rot:0,nw:im.naturalWidth,nh:im.naturalHeight});metroSelected=metroItems.length-1;metroDraw();metroRenderList();};im.src=ev.target.result;};reader.readAsDataURL(file);});e.target.value='';}
+        function metroDraw(){if(!metroCtx)return;const c=metroCtx,w=c.canvas.width,h=c.canvas.height;c.clearRect(0,0,w,h);c.fillStyle='#f4f4f4';c.fillRect(0,0,w,h);const cell=12;c.fillStyle='#e5e7eb';for(let y=0;y<h;y+=cell)for(let x=0;x<w;x+=cell)if(((x/cell|0)+(y/cell|0))%2===0)c.fillRect(x,y,cell,cell);c.strokeStyle='#0891b2';c.lineWidth=2;c.strokeRect(1,1,w-2,h-2);
+          metroItems.forEach((it,i)=>{const img=new Image();img.onload=()=>{if(!metroCtx)return;const cx=(it.x+it.w/2)*metroScale,cy=(it.y+it.h/2)*metroScale;c.save();c.translate(cx,cy);c.rotate((it.rot||0)*Math.PI/180);c.drawImage(img,-it.w*metroScale/2,-it.h*metroScale/2,it.w*metroScale,it.h*metroScale);if(i===metroSelected){c.strokeStyle='#ec4899';c.lineWidth=2;c.setLineDash([6,3]);c.strokeRect(-it.w*metroScale/2,-it.h*metroScale/2,it.w*metroScale,it.h*metroScale);}c.restore();};img.src=it.src;});metroUpdateStats();}
+        function metroUpdateStats(){const used=metroItems.length?Math.max(...metroItems.map(i=>i.y+i.h)):0;const el=document.getElementById('metroStatWidth');if(el)el.textContent=metroWidth.toFixed(1)+' cm';const le=document.getElementById('metroStatLength');if(le)le.textContent=(used/100).toFixed(2)+' m';const st=document.getElementById('metroStatus');if(st)st.textContent=`Ocupación: ${used.toFixed(1)} cm de ${metroLength.toFixed(1)} cm · ${metroItems.length} diseños`;}
+        function metroRenderList(){const list=document.getElementById('metroItemsList');if(!list)return;document.getElementById('metroCount').textContent=metroItems.length+' archivos';list.innerHTML=metroItems.map((it,i)=>`<button class="w-full flex items-center gap-2 p-2 rounded-lg border ${i===metroSelected?'border-pink-500 bg-pink-950/20':'border-gray-700 bg-gray-900/50'} text-left" onclick="metroSelect(${i})"><img class="metro-thumb" src="${it.src}" alt=""><span class="min-w-0 flex-1"><span class="block text-xs text-gray-200 truncate">${metroEscape(it.name)}</span><span class="block metro-muted">${it.w.toFixed(1)} × ${it.h.toFixed(1)} cm</span></span></button>`).join('')||'<p class="metro-muted">Todavía no has añadido imágenes.</p>';metroSyncSelection();}
+        function metroEscape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+        function metroSelect(i){metroSelected=i;metroRenderList();metroDraw();}
+        function metroSyncSelection(){const it=metroItems[metroSelected];const hint=document.getElementById('metroSelectionHint');if(!hint)return;hint.textContent=it?'Editando: '+it.name:'Selecciona un diseño en el rollo para editarlo.';['W','H','Rot'].forEach((k,j)=>{const el=document.getElementById('metroItem'+k);if(el)el.value=it?[it.w,it.h,it.rot][j]:'';});}
+        function metroUpdateSelected(key,v){const it=metroItems[metroSelected];if(!it)return;it[key]=Number(v)||it[key];metroDraw();metroRenderList();}
+        function metroPointerDown(e){const r=metroCanvas.getBoundingClientRect(),x=(e.clientX-r.left)*metroCanvas.width/r.width/metroScale,y=(e.clientY-r.top)*metroCanvas.height/r.height/metroScale;for(let i=metroItems.length-1;i>=0;i--){const it=metroItems[i];if(x>=it.x&&x<=it.x+it.w&&y>=it.y&&y<=it.y+it.h){metroSelected=i;metroDrag={dx:x-it.x,dy:y-it.y};metroCanvas.setPointerCapture(e.pointerId);metroRenderList();metroDraw();return;}}metroSelected=-1;metroDrag=null;metroRenderList();metroDraw();}
+        function metroPointerMove(e){if(!metroDrag||metroSelected<0)return;const r=metroCanvas.getBoundingClientRect(),x=(e.clientX-r.left)*metroCanvas.width/r.width/metroScale,y=(e.clientY-r.top)*metroCanvas.height/r.height/metroScale,it=metroItems[metroSelected];it.x=Math.max(0,Math.min(metroWidth-it.w,x-metroDrag.dx));it.y=Math.max(0,y-metroDrag.dy);metroDraw();}
+        function metroPointerUp(){metroDrag=null;}
+        function metroDuplicateSelected(){const it=metroItems[metroSelected];if(!it)return;metroItems.push({...it,name:it.name+' copia',x:Math.min(metroWidth-it.w,it.x+1),y:it.y+it.h+.5});metroSelected=metroItems.length-1;metroDraw();metroRenderList();}
+        function metroDeleteSelected(){if(metroSelected<0)return;metroItems.splice(metroSelected,1);metroSelected=Math.min(metroSelected,metroItems.length-1);metroDraw();metroRenderList();}
+        function metroClearAll(){if(!confirm('¿Vaciar todos los diseños del rollo?'))return;metroItems=[];metroSelected=-1;metroDraw();metroRenderList();}
+        function metroAutoArrange(){let x=0,y=0,rowH=0,gap=.3;const sorted=[...metroItems].sort((a,b)=>b.w-a.w);sorted.forEach(it=>{if(it.w>metroWidth){const ratio=metroWidth/it.w;it.w*=ratio;it.h*=ratio;}if(x+it.w>metroWidth){x=0;y+=rowH+gap;rowH=0;}it.x=x;it.y=y;x+=it.w+gap;rowH=Math.max(rowH,it.h);});metroLength=Math.max(10,y+rowH+2);const len=document.getElementById('metroLength');if(len)len.value=metroLength;metroResizeCanvas();metroDraw();metroRenderList();}
+        function metroProjectData(){return {app:'DM Energy Studio - Tu Metro DTF',version:1,width:metroWidth,length:metroLength,items:metroItems};}
+        function metroDownloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+        function metroSaveProject(){const data=JSON.stringify(metroProjectData());try{localStorage.setItem('dmMetroDTFProject',data);}catch(e){}metroDownloadBlob(new Blob([data],{type:'application/json'}),'proyecto-tu-metro-dtf.json');}
+        function metroLoadProject(){document.getElementById('metroProjectFile').click();}
+        function metroReadProject(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.items))throw Error();metroWidth=Number(d.width)||60;metroLength=Number(d.length)||100;metroItems=d.items;metroSelected=-1;const preset=document.getElementById('metroWidthPreset');preset.value=[30,33,40,58,60].includes(metroWidth)?String(metroWidth):'custom';if(preset.value==='custom'){document.getElementById('metroCustomWidthWrap').classList.remove('hidden');document.getElementById('metroCustomWidth').value=metroWidth;}document.getElementById('metroLength').value=metroLength;metroResizeCanvas();metroDraw();metroRenderList();}catch(err){alert('No se pudo abrir el proyecto. Comprueba que sea un archivo JSON de Tu Metro DTF.');}};r.readAsText(f);e.target.value='';}
+        function metroExportPDF(){if(!metroItems.length){alert('Añade al menos un diseño antes de exportar.');return;}if(!window.jspdf||!window.jspdf.jsPDF){alert('No se pudo cargar el módulo PDF. Comprueba tu conexión a internet y vuelve a intentarlo.');return;}const used=Math.max(...metroItems.map(i=>i.y+i.h));const pageH=Math.max(1,used);const doc=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:[metroWidth*10,pageH*10],compress:true});metroItems.forEach(it=>{const x=it.x*10,y=it.y*10,w=it.w*10,h=it.h*10;doc.addImage(it.src,it.src.startsWith('data:image/jpeg')?'JPEG':'PNG',x,y,w,h,undefined,'FAST',it.rot||0);});doc.save('Tu-Metro-DTF-'+metroWidth+'cm-x-'+pageH.toFixed(1)+'cm.pdf');}
+        function metroExportPNG(){if(!metroItems.length){alert('Añade al menos un diseño antes de exportar.');return;}const used=Math.max(...metroItems.map(i=>i.y+i.h));const dpi=300,scale=dpi/2.54,w=Math.round(metroWidth*scale),h=Math.round(used*scale);if(w*h>45000000){alert('El archivo es demasiado grande para exportarlo de una sola vez. Reduce la longitud utilizada.');return;}const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');let pending=metroItems.length;metroItems.forEach(it=>{const im=new Image();im.onload=()=>{ctx.save();ctx.translate((it.x+it.w/2)*scale,(it.y+it.h/2)*scale);ctx.rotate((it.rot||0)*Math.PI/180);ctx.drawImage(im,-it.w*scale/2,-it.h*scale/2,it.w*scale,it.h*scale);ctx.restore();if(--pending===0)c.toBlob(b=>metroDownloadBlob(b,'Tu-Metro-DTF-'+metroWidth+'cm.png'),'image/png');};im.onerror=()=>{if(--pending===0)c.toBlob(b=>metroDownloadBlob(b,'Tu-Metro-DTF-'+metroWidth+'cm.png'),'image/png');};im.src=it.src;});}
+
+        // ---- Ayudas: PNG con DPI de impresión (metadato pHYs) ----
+        const dmCrcTable=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+        function dmCrc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=dmCrcTable[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+        async function dmPngDpi(blob,dpi){
+          const src=new Uint8Array(await blob.arrayBuffer()),sig=[137,80,78,71,13,10,26,10];
+          for(let i=0;i<8;i++)if(src[i]!==sig[i])return blob;
+          const ppm=Math.round(dpi/0.0254),ch=new Uint8Array(21),dv=new DataView(ch.buffer);
+          dv.setUint32(0,9);ch.set([112,72,89,115],4);dv.setUint32(8,ppm);dv.setUint32(12,ppm);ch[16]=1;dv.setUint32(17,dmCrc32(ch.subarray(4,17)));
+          const out=[src.subarray(0,8)];let p=8,done=false;
+          while(p+12<=src.length){const len=new DataView(src.buffer,src.byteOffset+p,4).getUint32(0),type=String.fromCharCode(src[p+4],src[p+5],src[p+6],src[p+7]),end=p+12+len;
+            if(type!=='pHYs')out.push(src.subarray(p,end));if(type==='IHDR'&&!done){out.push(ch);done=true;}p=end;}
+          return new Blob(out,{type:'image/png'});
+        }
+        async function dmReadPngDpi(file){try{if(file.type!=='image/png')return null;const b=new Uint8Array(await file.slice(0,65536).arrayBuffer());let p=8;
+          while(p+12<=b.length){const len=new DataView(b.buffer,p,4).getUint32(0),t=String.fromCharCode(b[p+4],b[p+5],b[p+6],b[p+7]);
+            if(t==='pHYs'){const dv=new DataView(b.buffer,p+8,9);return dv.getUint8(8)===1?Math.round(dv.getUint32(0)*0.0254):null;}if(t==='IDAT')return null;p+=12+len;}}catch(e){}return null;}
+        function dmSave(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);}
+
+        // ============== CREADOR DE STICKER UV DTF ==============
+        let uvItems=[],uvCanvas=null,uvCtx=null,uvDrag=null,uvSheetW=30,uvSheetH=40;
+        function renderUVStickerCreator(){
+          const box=document.getElementById('viewer-content');
+          box.className='flex-1 relative flex flex-col items-stretch justify-start p-4 bg-gradient-to-br from-darkBg via-darkCard/20 to-darkBg overflow-y-auto';
+          box.innerHTML=`<div class="space-y-3 w-full max-w-6xl mx-auto">
+            <div class="flex flex-wrap items-center justify-between gap-2"><div><h2 class="text-lg font-black text-cyan-300">CREADOR DE STICKER UV DTF</h2><p class="text-xs text-gray-400">Prepara y organiza tus diseños en una lámina para enviarla a imprimir. No requiere configurar ninguna impresora.</p></div><div class="flex flex-wrap gap-2"><button class="px-3 py-2 rounded-lg bg-gray-700 text-xs" onclick="uvAutoArrange()">Ordenar diseños</button><button class="px-3 py-2 rounded-lg bg-pink-600 text-xs font-bold" onclick="uvExportPNG()">Descargar PNG 300 DPI</button><button class="px-3 py-2 rounded-lg bg-cyan-700 text-xs font-bold" onclick="uvExportPDF()">Descargar PDF</button></div></div>
+            <div class="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] gap-3"><section class="rounded-xl border border-gray-700 bg-gray-900/70 p-3 space-y-3">
+              <div><label class="block text-xs text-gray-300 mb-1">Subir diseños (PNG, JPG, WEBP)</label><input id="uvFiles" type="file" accept="image/png,image/jpeg,image/webp" multiple class="w-full text-xs text-gray-300" onchange="uvLoadFiles(event)"></div>
+              <div class="grid grid-cols-2 gap-2"><label class="text-xs text-gray-300">Ancho (cm)<input id="uvSheetW" type="number" min="5" max="100" step="0.5" value="30" class="mt-1 w-full rounded bg-gray-800 border border-gray-600 p-2" onchange="uvResizeSheet()"></label><label class="text-xs text-gray-300">Alto (cm)<input id="uvSheetH" type="number" min="5" max="150" step="0.5" value="40" class="mt-1 w-full rounded bg-gray-800 border border-gray-600 p-2" onchange="uvResizeSheet()"></label></div>
+              <div class="grid grid-cols-2 gap-2"><label class="text-xs text-gray-300">Separación (mm)<input id="uvGap" type="number" min="0" max="30" step="0.5" value="3" class="mt-1 w-full rounded bg-gray-800 border border-gray-600 p-2"></label><label class="text-xs text-gray-300">Tamaño diseño (%)<input id="uvScale" type="number" min="10" max="200" value="100" class="mt-1 w-full rounded bg-gray-800 border border-gray-600 p-2"></label></div>
+              <label class="block text-xs text-gray-300">Ancho del diseño seleccionado (cm)<input id="uvItemW" type="number" min="0.5" max="100" step="0.1" disabled class="mt-1 w-full rounded bg-gray-800 border border-gray-600 p-2" onchange="uvSetItemW()"></label>
+              <div class="flex gap-2"><button class="flex-1 rounded-lg bg-cyan-700 px-3 py-2 text-xs" onclick="uvDuplicateSelected()">Duplicar seleccionado</button><button class="flex-1 rounded-lg bg-gray-700 px-3 py-2 text-xs" onclick="uvDeleteSelected()">Eliminar</button></div>
+              <div id="uvList" class="space-y-1 max-h-56 overflow-y-auto text-xs text-gray-300"><p>No hay diseños cargados.</p></div>
+              <p id="uvStatus" class="text-xs text-gray-400">Sube uno o varios diseños. Arrástralos sobre la lámina para acomodarlos.</p>
+              <p class="text-[11px] text-gray-500">La lámina se exporta con fondo transparente. La medida física se conserva a 300 DPI.</p>
+            </section><section class="rounded-xl border border-gray-700 bg-gray-950/70 p-3 min-w-0"><div class="flex items-center justify-between mb-2"><b class="text-sm text-white">Vista previa de la lámina</b><span id="uvSheetLabel" class="text-xs text-cyan-300">30 × 40 cm</span></div><div class="overflow-auto rounded-lg bg-[#171d2b] p-2"><canvas id="uvCanvas" width="900" height="700" class="block mx-auto max-w-full" style="background-color:#fff;background-image:linear-gradient(45deg,#e5e7eb 25%,transparent 25%),linear-gradient(-45deg,#e5e7eb 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e5e7eb 75%),linear-gradient(-45deg,transparent 75%,#e5e7eb 75%);background-size:18px 18px;background-position:0 0,0 9px,9px -9px,-9px 0;"></canvas></div><p class="text-[11px] text-gray-500 mt-2">Haz clic en un diseño para seleccionarlo y arrástralo para cambiar su posición.</p></section></div></div>`;
+          uvItems=[];uvCanvas=document.getElementById('uvCanvas');uvCtx=uvCanvas.getContext('2d');uvSheetW=30;uvSheetH=40;uvSelected=-1;uvDraw();
+          uvCanvas.addEventListener('pointerdown',uvPointerDown);uvCanvas.addEventListener('pointermove',uvPointerMove);window.addEventListener('pointerup',uvPointerUp,{once:false});
+        }
+        let uvSelected=-1;
+        // Todas las medidas de los diseños están en centímetros reales sobre la lámina.
+        function uvGeom(){const k=Math.min(860/uvSheetW,660/uvSheetH),w=uvSheetW*k,h=uvSheetH*k;return {k,w,h,ox:(900-w)/2,oy:(700-h)/2};}
+        function uvPos(e){const r=uvCanvas.getBoundingClientRect(),g=uvGeom();return {x:((e.clientX-r.left)*900/r.width-g.ox)/g.k,y:((e.clientY-r.top)*700/r.height-g.oy)/g.k};}
+        function uvClamp(it){it.x=Math.max(0,Math.min(uvSheetW-it.w,it.x));it.y=Math.max(0,Math.min(uvSheetH-it.h,it.y));}
+        function uvResizeSheet(){uvSheetW=Math.max(5,Math.min(100,Number(document.getElementById('uvSheetW').value)||30));uvSheetH=Math.max(5,Math.min(150,Number(document.getElementById('uvSheetH').value)||40));document.getElementById('uvSheetLabel').textContent=uvSheetW+' × '+uvSheetH+' cm';uvItems.forEach(uvClamp);uvDraw();}
+        function uvLoadFiles(e){const files=[...(e.target.files||[])];if(!files.length)return;let done=0;
+          files.forEach(f=>{if(!/^image\/(png|jpeg|webp)$/.test(f.type)){done++;return;}const url=URL.createObjectURL(f),im=new Image();
+            im.onload=()=>{let w=im.naturalWidth/300*2.54,h=im.naturalHeight/300*2.54;const fit=Math.min(1,(uvSheetW-1)/w,(uvSheetH-1)/h);w*=fit;h*=fit;
+              uvItems.push({name:f.name,img:im,x:.5,y:.5,w,h,bw:w,bh:h});URL.revokeObjectURL(url);done++;
+              if(done===files.length){uvAutoArrange();uvUpdateList();document.getElementById('uvStatus').textContent=uvItems.length+' diseño(s) cargado(s). Tamaño real a 300 DPI; puedes cambiarlo con el ancho en cm.';}};
+            im.onerror=()=>{URL.revokeObjectURL(url);done++;};im.src=url;});e.target.value='';}
+        function uvDraw(){if(!uvCanvas||!uvCtx)return;const g=uvGeom();uvCtx.clearRect(0,0,900,700);uvCtx.fillStyle='#fff';uvCtx.fillRect(0,0,900,700);uvCtx.fillStyle='#f8fafc';uvCtx.fillRect(g.ox,g.oy,g.w,g.h);uvCtx.strokeStyle='#06b6d4';uvCtx.lineWidth=2;uvCtx.strokeRect(g.ox,g.oy,g.w,g.h);
+          uvItems.forEach((it,i)=>{const x=g.ox+it.x*g.k,y=g.oy+it.y*g.k,iw=it.w*g.k,ih=it.h*g.k;uvCtx.drawImage(it.img,x,y,iw,ih);if(i===uvSelected){uvCtx.strokeStyle='#ec4899';uvCtx.lineWidth=2;uvCtx.setLineDash([6,4]);uvCtx.strokeRect(x-2,y-2,iw+4,ih+4);uvCtx.setLineDash([]);}});}
+        function uvPointerDown(e){const p=uvPos(e);for(let i=uvItems.length-1;i>=0;i--){const it=uvItems[i];if(p.x>=it.x&&p.x<=it.x+it.w&&p.y>=it.y&&p.y<=it.y+it.h){uvSelected=i;uvDrag={dx:p.x-it.x,dy:p.y-it.y};uvCanvas.setPointerCapture(e.pointerId);uvUpdateList();uvDraw();return;}}uvSelected=-1;uvDrag=null;uvUpdateList();uvDraw();}
+        function uvPointerMove(e){if(!uvDrag||uvSelected<0)return;const p=uvPos(e),it=uvItems[uvSelected];it.x=p.x-uvDrag.dx;it.y=p.y-uvDrag.dy;uvClamp(it);uvDraw();}
+        function uvPointerUp(){uvDrag=null;}
+        function uvUpdateList(){const el=document.getElementById('uvList');if(!el)return;el.innerHTML=uvItems.length?uvItems.map((it,i)=>`<button class="block w-full text-left rounded px-2 py-1 ${i===uvSelected?'bg-pink-900/50 text-pink-200':'bg-gray-800/60'}" onclick="uvSelected=${i};uvUpdateList();uvDraw()">${i+1}. ${it.name.replace(/[<>]/g,'')}</button>`).join(''):'<p>No hay diseños cargados.</p>';
+          const w=document.getElementById('uvItemW');if(w){const it=uvItems[uvSelected];w.disabled=!it;w.value=it?it.w.toFixed(1):'';}}
+        function uvSetItemW(){const it=uvItems[uvSelected];if(!it)return;const v=Math.max(.5,Math.min(uvSheetW,Number(document.getElementById('uvItemW').value)||it.w)),r=it.h/it.w;it.w=v;it.h=v*r;if(it.h>uvSheetH){it.h=uvSheetH;it.w=it.h/r;}it.bw=it.w;it.bh=it.h;uvClamp(it);uvDraw();uvUpdateList();}
+        function uvAutoArrange(){if(!uvItems.length){uvDraw();return;}
+          const gap=Math.max(0,Number(document.getElementById('uvGap')?.value)||0)/10,m=.5,fac=(Number(document.getElementById('uvScale')?.value)||100)/100;
+          uvItems.forEach(it=>{const f=Math.min(1,(uvSheetW-2*m)/(it.bw*fac),(uvSheetH-2*m)/(it.bh*fac));it.w=it.bw*fac*f;it.h=it.bh*fac*f;});
+          let shrink=1,ok=false;
+          for(let n=0;n<45&&!ok;n++){let x=m,y=m,rowH=0;ok=true;
+            for(const it of uvItems){const w=it.w*shrink,h=it.h*shrink;if(x>m&&x+w>uvSheetW-m+1e-6){x=m;y+=rowH+gap;rowH=0;}
+              if(y+h>uvSheetH-m+1e-6){ok=false;break;}it._x=x;it._y=y;it._w=w;it._h=h;x+=w+gap;rowH=Math.max(rowH,h);}
+            if(!ok)shrink*=.94;}
+          if(ok)uvItems.forEach(it=>{it.x=it._x;it.y=it._y;it.w=it._w;it.h=it._h;});
+          uvSelected=-1;uvDraw();uvUpdateList();
+          const st=document.getElementById('uvStatus');if(st)st.textContent=!ok?'No caben todos los diseños: agranda la lámina o reduce el tamaño.':shrink<1?'Se redujo el tamaño '+Math.round((1-shrink)*100)+'% para que quepan todos en la lámina.':'Diseños ordenados sin deformarse.';}
+        function uvDuplicateSelected(){if(uvSelected<0)return;const a=uvItems[uvSelected],b={...a,name:a.name+' copia',x:a.x+.5,y:a.y+.5};uvClamp(b);uvItems.push(b);uvSelected=uvItems.length-1;uvDraw();uvUpdateList();}
+        function uvDeleteSelected(){if(uvSelected<0)return;uvItems.splice(uvSelected,1);uvSelected=-1;uvDraw();uvUpdateList();}
+        function uvExportPNG(){if(!uvItems.length){alert('Primero carga al menos un diseño.');return;}const k=300/2.54,w=Math.round(uvSheetW*k),h=Math.round(uvSheetH*k);
+          if(w*h>80000000){alert('La lámina es demasiado grande para exportarla de una vez. Reduce sus medidas.');return;}
+          const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+          uvItems.forEach(it=>x.drawImage(it.img,Math.round(it.x*k),Math.round(it.y*k),Math.round(it.w*k),Math.round(it.h*k)));
+          c.toBlob(async b=>{if(!b){alert('No se pudo generar el PNG.');return;}try{b=await dmPngDpi(b,300);}catch(e){}dmSave(b,'DM-Energy-Sticker-UV-'+uvSheetW+'x'+uvSheetH+'cm-300dpi.png');},'image/png');}
+        async function uvExportPDF(){if(!uvItems.length){alert('Primero carga al menos un diseño.');return;}
+          try{if(!window.jspdf?.jsPDF){await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+            const {jsPDF}=window.jspdf,k=150/2.54,pdf=new jsPDF({orientation:uvSheetW>uvSheetH?'landscape':'portrait',unit:'cm',format:[uvSheetW,uvSheetH]}),c=document.createElement('canvas');c.width=Math.round(uvSheetW*k);c.height=Math.round(uvSheetH*k);
+            const x=c.getContext('2d');uvItems.forEach(it=>x.drawImage(it.img,it.x*k,it.y*k,it.w*k,it.h*k));
+            pdf.addImage(c.toDataURL('image/png'),'PNG',0,0,uvSheetW,uvSheetH,undefined,'FAST');pdf.save('DM-Energy-Sticker-UV-'+uvSheetW+'x'+uvSheetH+'cm.pdf');
+          }catch(err){alert('No se pudo generar el PDF. Comprueba la conexión e inténtalo de nuevo.');}}
+        // =======================================================
+
+(function(){
+ const route=(location.hash||'#metro').slice(1).toLowerCase();
+ const launch=()=>{
+   if(route==='metro') renderMetroDTF();
+   else if(route==='size') renderPersonalizarSize();
+   else if(route==='uv') renderUVStickerCreator();
+   else renderMetroDTF();
+ };
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',launch,{once:true}); else launch();
+})();
+</script>
+</body></html>

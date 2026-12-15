@@ -1,0 +1,1658 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DM Energy Studio · Suite Completa (5 Motores)</title>
+<style>
+:root{color-scheme:dark;--bg:#080b12;--panel:#111827;--line:#253448;--cyan:#00e5ff;--pink:#ff2e93;--txt:#edf4fb;--muted:#9aabba}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 10% 0%,#102638 0,transparent 38%),var(--bg);color:var(--txt);font:14px/1.45 system-ui,Segoe UI,sans-serif}
+.app{max-width:1420px;margin:auto;padding:20px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.04em}.brand b{color:var(--pink)}
+.tag{color:var(--cyan);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.pill{border:1px solid #165c6b;color:#8cefff;border-radius:30px;padding:4px 9px;font-size:11px}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px}
+.panel,.stage{background:#101722;border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{font-size:14px;margin:0 0 12px}
+.group{margin:0 0 14px}
+.group label{display:block;color:#c6d2df;font-size:12px;margin-bottom:6px}
+.btn,input[type=file],input[type=number],select{width:100%}
+input[type=number]{background:#0b111b;color:var(--txt);border:1px solid #33465b;border-radius:8px;padding:7px 9px;font-size:12px}
+.btn{background:#182536;color:var(--txt);border:1px solid #33465b;border-radius:9px;padding:9px 11px;font-weight:650;cursor:pointer;font-size:12px}
+.btn.primary{background:linear-gradient(100deg,#073b4a,#29213e);border-color:#087f98}
+.btn.active{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan);background:#1b3147}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btnrow{display:flex;gap:8px}.btnrow>*{flex:1}
+.range{width:100%;accent-color:var(--cyan)}
+.hint,.status{font-size:12px;color:var(--muted)}
+.status{padding:10px;border-radius:8px;background:#0b111b;border:1px solid #253448;min-height:42px;word-break:break-word}
+.stage{min-height:500px;display:flex;flex-direction:column;gap:12px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.canvaswrap{flex:1;min-height:380px;display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto;border:1px solid #314155;border-radius:10px;background-color:#1c2634;background-image:linear-gradient(45deg,#273345 25%,transparent 25%),linear-gradient(-45deg,#273345 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#273345 75%),linear-gradient(-45deg,transparent 75%,#273345 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0}
+canvas{max-width:100%;max-height:65vh;width:auto;height:auto;touch-action:none;cursor:crosshair}
+#vecBox,#htBox,#upBox,#tileBox{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+#vecBox svg{display:block;max-width:100%;max-height:62vh;width:auto;height:auto;user-select:none;touch-action:none}
+#htBox canvas,#upBox canvas,#tileBox canvas{max-width:100%;max-height:62vh;width:auto;height:auto;cursor:default}
+.subbox{border:1px solid #24364b;background:#0b111b;border-radius:10px;padding:11px;margin-bottom:12px}
+.subbox h3{margin:0 0 8px;font-size:11px;color:var(--cyan);text-transform:uppercase;letter-spacing:.06em}
+.progress{height:5px;background:#263445;border-radius:9px;overflow:hidden;margin-top:8px}
+.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink))}
+.foot{margin-top:10px;color:#8293a6;font-size:11px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}}
+#motor-01,#motor-02,#motor-03,#motor-04,#motor-05{scroll-margin-top:14px}\n</style>
+</head>
+<body>
+
+<!-- MOTOR 01: FONDO IA + SECTORES -->
+<main class="app" id="motor-01">
+  <header class="head">
+    <div>
+      <div class="brand">DM <b>ENERGY</b> STUDIO</div>
+      <div class="tag">Fondo IA · Escalador · Vectorizador · Semitonos · Sublimación Multipágina</div>
+    </div>
+    <span class="pill">DM ENERGY STUDIO · 5 MOTORES</span>
+  </header>
+
+  <div class="layout">
+    <aside class="panel">
+      <h2>Motor 01 · Fondo IA y Sectores</h2>
+      <div class="group">
+        <label for="file">1. Cargar imagen</label>
+        <input id="file" type="file" accept="image/png,image/jpeg,image/webp">
+      </div>
+      <div class="group">
+        <button class="btn primary" id="run" disabled>Procesar con IA</button>
+      </div>
+      <div class="group">
+        <label for="threshold">Umbral transparencia: <output id="tv">0.48</output></label>
+        <input class="range" id="threshold" type="range" min="0.05" max="0.95" step="0.01" value="0.48">
+      </div>
+      <div class="group">
+        <label for="sectorTol">Sensibilidad del sector: <output id="sv">35</output></label>
+        <input class="range" id="sectorTol" type="range" min="5" max="120" step="1" value="35">
+      </div>
+      <div class="group">
+        <label>Selección por sectores</label>
+        <div class="btnrow">
+          <button class="btn active" id="eraseSector" disabled>Borrar sector</button>
+          <button class="btn" id="restoreSector" disabled>Restaurar sector</button>
+        </div>
+      </div>
+      <div class="group btnrow">
+        <button class="btn" id="undo" disabled>Deshacer</button>
+        <button class="btn" id="reset" disabled>Reiniciar</button>
+      </div>
+      <div class="group">
+        <button class="btn primary" id="download" disabled>Descargar PNG</button>
+      </div>
+      <div class="status" id="status">Carga una imagen para comenzar.</div>
+      <div class="progress"><i id="bar"></i></div>
+      <div class="foot">BiRefNet Lite 512 · MIT · DM Energy Studio</div>
+    </aside>
+
+    <section class="stage">
+      <div class="toolbar">
+        <strong>Área de trabajo · Motor 01</strong>
+        <div class="btnrow" style="max-width:240px">
+          <button class="btn" id="showOriginal" disabled>Original</button>
+          <button class="btn active" id="showResult" disabled>Resultado</button>
+        </div>
+      </div>
+      <div class="canvaswrap">
+        <canvas id="view" width="800" height="500"></canvas>
+      </div>
+      <div class="hint">Haz clic sobre el lienzo para borrar o restaurar sectores conectados.</div>
+    </section>
+  </div>
+</main>
+
+<!-- MOTOR 04: ESCALADOR DE IMAGEN -->
+<section class="app" id="motor-04" style="padding-top:0">
+  <div class="panel" style="border-color:#265b48">
+    <div class="toolbar" style="margin-bottom:12px">
+      <div>
+        <div class="brand" style="font-size:17px">DM <b>ESCALADOR</b> · AMPLIACIÓN Y NITIDEZ</div>
+        <div class="hint">Amplía resolución con enfoque limpio para vectorizar, tramar o sublimar sin pixelado</div>
+      </div>
+      <span class="pill" style="border-color:#2f7d61;color:#9cf5d5">MOTOR 04</span>
+    </div>
+
+    <div class="layout">
+      <aside>
+        <div class="subbox">
+          <h3>Parámetros de ampliación</h3>
+          <div class="group">
+            <label for="upFactor">Factor de escala</label>
+            <select id="upFactor" class="btn" style="text-align:left">
+              <option value="1.5">1.5× (Moderado)</option>
+              <option value="2" selected>2× (Recomendado)</option>
+              <option value="3">3× (Alta resolución)</option>
+              <option value="4">4× (Máximo estampado)</option>
+            </select>
+          </div>
+          <div class="group">
+            <label for="upSharp">Enfoque / nitidez: <output id="upSharpVal">0.35</output></label>
+            <input class="range" id="upSharp" type="range" min="0" max="1" step="0.05" value="0.35">
+          </div>
+          <div class="group" style="margin-bottom:0">
+            <button class="btn primary" id="upPreviewBtn" disabled>Generar vista escalada</button>
+          </div>
+        </div>
+
+        <div class="subbox">
+          <h3>Acciones</h3>
+          <div class="group">
+            <button class="btn primary" id="upApplyBtn" disabled>Aplicar al estudio (todos los motores)</button>
+          </div>
+          <div class="group" style="margin-bottom:0">
+            <button class="btn" id="upDownloadBtn" disabled>Descargar PNG escalado</button>
+          </div>
+        </div>
+        <div class="status" id="upStatus">Carga una imagen en el Motor 01 para escalarla.</div>
+      </aside>
+
+      <div class="stage" style="min-height:400px">
+        <div class="toolbar">
+          <strong>Vista previa escalada</strong>
+          <span class="hint" id="upMeta">Sin escalado generado</span>
+        </div>
+        <div class="canvaswrap" style="min-height:320px">
+          <div id="upBox"><span class="hint">Aquí verás la ampliación con enfoque antes de aplicar o descargar.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOTOR 02: VECTORIZADOR + EDICIÓN GEOMÉTRICA -->
+<section class="app" id="motor-02" style="padding-top:0">
+  <div class="panel" style="border-color:#15566a">
+    <div class="toolbar" style="margin-bottom:12px">
+      <div>
+        <div class="brand" style="font-size:17px">DM <b>VECTORIZADOR</b> · EDICIÓN GEOMÉTRICA</div>
+        <div class="hint">Regiones, nodos, curvas Bézier, contornos, capas y exportación</div>
+      </div>
+      <span class="pill">MOTOR 02</span>
+    </div>
+
+    <div class="layout">
+      <aside>
+        <div class="subbox">
+          <h3>1. Trazado SVG</h3>
+          <div class="group">
+            <label for="traceColors">Colores máximos: <output id="traceColorsVal">10</output></label>
+            <input class="range" id="traceColors" type="range" min="2" max="24" step="1" value="10">
+          </div>
+          <div class="group">
+            <label for="traceDetail">Detalle / nodos: <output id="traceDetailVal">1.2</output></label>
+            <input class="range" id="traceDetail" type="range" min="0.5" max="2.5" step="0.1" value="1.2">
+          </div>
+          <div class="group" style="margin-bottom:0">
+            <button class="btn primary" id="traceRun" disabled>Actualizar vector SVG</button>
+          </div>
+        </div>
+
+        <div class="subbox">
+          <h3>2. Nodos y Curvas Bézier</h3>
+          <div class="hint" id="selInfo" style="margin-bottom:8px">Haz clic sobre una forma del vector para seleccionarla.</div>
+          <div class="group btnrow">
+            <button class="btn" id="toBezierBtn" disabled>Curva Bézier</button>
+            <button class="btn" id="delNodeBtn" disabled>Borrar nodo</button>
+          </div>
+          <div class="group btnrow" style="margin-bottom:0">
+            <button class="btn" id="vecUndoBtn" disabled>Deshacer</button>
+            <button class="btn" id="deselectBtn" disabled>Deseleccionar</button>
+          </div>
+        </div>
+
+        <div class="subbox">
+          <h3>3. Contorno</h3>
+          <div class="group">
+            <label for="strokeW">Grosor: <output id="strokeWVal">0 px</output></label>
+            <input class="range" id="strokeW" type="range" min="0" max="12" step="0.5" value="0" disabled>
+          </div>
+          <div class="group" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:0">
+            <label for="strokeCol" style="margin:0">Color borde</label>
+            <input id="strokeCol" type="color" value="#00e5ff" style="width:40px;height:26px;border:0;background:none;cursor:pointer" disabled>
+          </div>
+        </div>
+
+        <div class="group btnrow">
+          <button class="btn primary" id="traceDownload" disabled>Descargar SVG</button>
+          <button class="btn" id="tracePng" disabled>Descargar PNG</button>
+        </div>
+        <div class="status" id="traceStatus">Carga una imagen en el Motor 01 para generar el vector automáticamente.</div>
+      </aside>
+
+      <div class="stage" style="min-height:460px">
+        <div class="toolbar">
+          <strong>Vista previa del vector</strong>
+          <span class="hint" id="traceMeta">Sin vector generado</span>
+        </div>
+        <div class="canvaswrap" style="min-height:360px">
+          <div id="vecBox"><span class="hint">Aquí aparecerá el SVG generado.</span></div>
+        </div>
+        <div id="tracePalette" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOTOR 03: CREADOR DE SEMITONOS Y PUNTILLISMO -->
+<section class="app" id="motor-03" style="padding-top:0">
+  <div class="panel" style="border-color:#692455">
+    <div class="toolbar" style="margin-bottom:12px">
+      <div>
+        <div class="brand" style="font-size:17px">DM <b>SEMITONOS</b> · TRAMA Y PUNTILLISMO</div>
+        <div class="hint">Promediado por celda, suavizado y ganancia de punto estilo impresión / Photoshop</div>
+      </div>
+      <span class="pill" style="border-color:#8a2c6f;color:#ffb8e6">MOTOR 03</span>
+    </div>
+
+    <div class="layout">
+      <aside>
+        <div class="subbox">
+          <h3>Estilo de trama</h3>
+          <div class="group">
+            <label for="htStyle">Tipo de patrón</label>
+            <select id="htStyle" class="btn" style="text-align:left">
+              <option value="halftone">Semitono clásico (círculos)</option>
+              <option value="stipple">Puntillismo / dispersión</option>
+              <option value="inverted">Semitono invertido (luces a puntos)</option>
+            </select>
+          </div>
+          <div class="group">
+            <label for="htCell">Tamaño de celda / paso: <output id="htCellVal">9 px</output></label>
+            <input class="range" id="htCell" type="range" min="4" max="28" step="1" value="9">
+          </div>
+          <div class="group">
+            <label for="htAngle">Ángulo de trama: <output id="htAngleVal">45°</output></label>
+            <input class="range" id="htAngle" type="range" min="0" max="90" step="1" value="45">
+          </div>
+          <div class="group">
+            <label for="htGain">Ganancia / densidad: <output id="htGainVal">1.15</output></label>
+            <input class="range" id="htGain" type="range" min="0.5" max="2.0" step="0.05" value="1.15">
+          </div>
+          <div class="group" style="margin-bottom:0">
+            <label for="htSmooth">Suavizado de muestra: <output id="htSmoothVal">1.0 px</output></label>
+            <input class="range" id="htSmooth" type="range" min="0" max="3" step="0.2" value="1.0">
+          </div>
+        </div>
+
+        <div class="subbox">
+          <h3>Color y Fondo</h3>
+          <div class="group">
+            <label for="htColorMode">Modo de color</label>
+            <select id="htColorMode" class="btn" style="text-align:left">
+              <option value="solid">Color sólido de tinta</option>
+              <option value="sample">Color original promediado</option>
+            </select>
+          </div>
+          <div class="group" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <label for="htInk" style="margin:0">Color del punto</label>
+            <input id="htInk" type="color" value="#ffffff" style="width:42px;height:26px;border:0;background:none;cursor:pointer">
+          </div>
+          <div class="group" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:0">
+            <label for="htBgMode" style="margin:0">Fondo</label>
+            <select id="htBgMode" class="btn" style="width:auto;padding:5px 8px">
+              <option value="transparent">Transparente</option>
+              <option value="dark">Negro (#080b12)</option>
+              <option value="light">Blanco (#ffffff)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="group btnrow">
+          <button class="btn primary" id="htDlPng" disabled>Descargar PNG</button>
+          <button class="btn" id="htDlSvg" disabled>Descargar SVG</button>
+        </div>
+        <div class="status" id="htStatus">Carga una imagen en el Motor 01 para generar semitonos.</div>
+      </aside>
+
+      <div class="stage" style="min-height:460px">
+        <div class="toolbar">
+          <strong>Vista previa de semitonos / puntillismo</strong>
+          <span class="hint" id="htMeta">Sin patrón generado</span>
+        </div>
+        <div class="canvaswrap" style="min-height:360px">
+          <div id="htBox"><span class="hint">Aquí aparecerá el semitono o puntillismo.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOTOR 05: DIVISOR MULTIPÁGINA PARA SUBLIMACIÓN (CON MARGEN DE SOLAPE) -->
+<section class="app" id="motor-05" style="padding-top:0">
+  <div class="panel" style="border-color:#7a4b16">
+    <div class="toolbar" style="margin-bottom:12px">
+      <div>
+        <div class="brand" style="font-size:17px">DM <b>SUBLIMACIÓN MULTIPÁGINA</b> · DIVISOR POR HOJAS</div>
+        <div class="hint">Divide diseños grandes en hojas A4 o Carta con margen de solape, guías de encime y modo espejo</div>
+      </div>
+      <span class="pill" style="border-color:#a6651e;color:#ffd7a3">MOTOR 05</span>
+    </div>
+
+    <div class="layout">
+      <aside>
+        <div class="subbox">
+          <h3>1. Origen y tamaño estampado</h3>
+          <div class="group">
+            <label for="tileSource">Diseño a dividir</label>
+            <select id="tileSource" class="btn" style="text-align:left">
+              <option value="cutout">Imagen recortada (Motor 01 / 04)</option>
+              <option value="halftone">Semitono actual (Motor 03)</option>
+            </select>
+          </div>
+          <div class="group">
+            <label for="tileWidthCm">Ancho final del estampado (cm)</label>
+            <input id="tileWidthCm" type="number" min="10" max="150" step="0.5" value="28">
+          </div>
+          <div class="group" style="margin-bottom:0">
+            <label for="tilePaper">Formato de hoja</label>
+            <select id="tilePaper" class="btn" style="text-align:left">
+              <option value="a4">A4 (21.0 × 29.7 cm)</option>
+              <option value="letter">Carta / Letter (21.59 × 27.94 cm)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="subbox">
+          <h3>2. Armado y Sublimación</h3>
+          <div class="group">
+            <label for="tileOrient">Orientación de hoja</label>
+            <select id="tileOrient" class="btn" style="text-align:left">
+              <option value="portrait">Vertical</option>
+              <option value="landscape">Horizontal</option>
+            </select>
+          </div>
+          <div class="group">
+            <label for="tileOverlap">Margen de solape: <output id="tileOverlapVal">10 mm</output></label>
+            <input class="range" id="tileOverlap" type="range" min="4" max="20" step="1" value="10">
+          </div>
+          <div class="group" style="display:flex;align-items:center;gap:8px;margin-bottom:0">
+            <input id="tileMirror" type="checkbox" checked>
+            <label for="tileMirror" style="margin:0;cursor:pointer">Modo espejo (listo para sublimar)</label>
+          </div>
+        </div>
+
+        <div class="group">
+          <button class="btn primary" id="tileRenderBtn" disabled>Actualizar cuadrícula de hojas</button>
+        </div>
+        <div class="status" id="tileStatus">Carga una imagen para calcular cuántas hojas necesita tu estampado.</div>
+      </aside>
+
+      <div class="stage" style="min-height:460px">
+        <div class="toolbar">
+          <strong>Mapa de corte y armado</strong>
+          <span class="hint" id="tileMeta">Sin cuadrícula calculada</span>
+        </div>
+        <div class="canvaswrap" style="min-height:300px">
+          <div id="tileBox"><span class="hint">Aquí verás el diseño dividido en hojas numeradas (F1-C1, F1-C2...).</span></div>
+        </div>
+        <div id="tileList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/imagetracer_v1.2.6.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const file = $('file'), run = $('run'), view = $('view');
+const ctx = view.getContext('2d', { willReadFrequently: true });
+
+const MAX_PIXELS = 16000000, MAX_AI_SIDE = 512, MAX_HISTORY = 8;
+const MODEL_ID = 'studioludens/birefnet-lite-512';
+
+let source = null, sourceURL = null, original = null, mask = null, baseMask = null, matte = null;
+let aiMod = null, aiProc = null, aiLib = null;
+let mode = 'erase', show = 'result', history = [];
+let traceTimer = null, htTimer = null, tileTimer = null;
+let lastHtCanvas = null;
+
+const setStatus = (s, p) => {
+  $('status').textContent = s;
+  if (p !== undefined) $('bar').style.width = Math.max(0, Math.min(100, p)) + '%';
+};
+
+function scheduleTrace(delay = 30) {
+  if (traceTimer) clearTimeout(traceTimer);
+  traceTimer = setTimeout(() => { traceTimer = null; runTrace(); }, delay);
+}
+
+function scheduleHalftone(delay = 30) {
+  if (htTimer) clearTimeout(htTimer);
+  htTimer = setTimeout(() => { htTimer = null; renderHalftone(); }, delay);
+}
+
+function scheduleTiles(delay = 40) {
+  if (tileTimer) clearTimeout(tileTimer);
+  tileTimer = setTimeout(() => { tileTimer = null; renderTiles(); }, delay);
+}
+
+function syncBtns() {
+  $('eraseSector').classList.toggle('active', mode === 'erase');
+  $('restoreSector').classList.toggle('active', mode === 'restore');
+  $('showOriginal').classList.toggle('active', show === 'original');
+  $('showResult').classList.toggle('active', show === 'result');
+}
+
+function renderCanvas() {
+  if (!source || !original || !mask) return;
+  ctx.clearRect(0, 0, view.width, view.height);
+  if (show === 'original') {
+    ctx.drawImage(source, 0, 0);
+    return;
+  }
+  const img = ctx.createImageData(source.width, source.height);
+  const s = original.data, d = img.data;
+  for (let i = 0, j = 0; i < s.length; i += 4, j++) {
+    d[i] = s[i]; d[i + 1] = s[i + 1]; d[i + 2] = s[i + 2]; d[i + 3] = mask[j];
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+function pushMaskHistory() {
+  if (!mask) return;
+  history.push(new Uint8ClampedArray(mask));
+  if (history.length > MAX_HISTORY) history.shift();
+  $('undo').disabled = false;
+}
+
+function loadMasterImage(im, customMask = null, infoMsg = null) {
+  const px = im.naturalWidth * im.naturalHeight;
+  if (px > MAX_PIXELS) {
+    setStatus('Imagen demasiado grande (máx. 16 megapíxeles).', 0);
+    return false;
+  }
+  source = im;
+  view.width = im.naturalWidth;
+  view.height = im.naturalHeight;
+  const c = document.createElement('canvas');
+  c.width = im.naturalWidth; c.height = im.naturalHeight;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(im, 0, 0);
+  original = x.getImageData(0, 0, c.width, c.height);
+  c.width = 0; c.height = 0;
+
+  mask = customMask ? new Uint8ClampedArray(customMask) : new Uint8ClampedArray(px).fill(255);
+  baseMask = new Uint8ClampedArray(mask);
+  matte = null; history = []; mode = 'erase'; show = 'result';
+  syncBtns();
+  renderCanvas();
+
+  run.disabled = false;
+  $('showOriginal').disabled = false;
+  $('showResult').disabled = false;
+  $('eraseSector').disabled = false;
+  $('restoreSector').disabled = false;
+  $('download').disabled = false;
+  $('traceRun').disabled = false;
+  $('upPreviewBtn').disabled = false;
+  $('upApplyBtn').disabled = true;
+  $('upDownloadBtn').disabled = true;
+  $('tileRenderBtn').disabled = false;
+  $('reset').disabled = true;
+  $('undo').disabled = true;
+  $('upBox').innerHTML = '<span class="hint">Pulsa "Generar vista escalada" para previsualizar la ampliación.</span>';
+  $('upMeta').textContent = `Actual: ${im.naturalWidth} × ${im.naturalHeight} px`;
+  setStatus(infoMsg || `Imagen cargada: ${im.naturalWidth} × ${im.naturalHeight} px.`, 0);
+
+  scheduleTrace(20);
+  scheduleHalftone(20);
+  scheduleTiles(40);
+  return true;
+}
+
+file.addEventListener('change', () => {
+  const f = file.files && file.files[0];
+  if (!f) return;
+  if (sourceURL) URL.revokeObjectURL(sourceURL);
+  sourceURL = URL.createObjectURL(f);
+  const im = new Image();
+  im.onload = () => loadMasterImage(im);
+  im.onerror = () => setStatus('No se pudo cargar la imagen.', 0);
+  im.src = sourceURL;
+});
+
+async function loadAI() {
+  if (aiMod && aiProc) return;
+  if (!aiLib) {
+    aiLib = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2');
+    if (aiLib.env && aiLib.env.backends && aiLib.env.backends.onnx && aiLib.env.backends.onnx.wasm) {
+      aiLib.env.backends.onnx.wasm.numThreads = 1;
+    }
+  }
+  setStatus('Cargando modelo BiRefNet Lite (WASM FP32)…', 15);
+  aiMod = await aiLib.AutoModel.from_pretrained(MODEL_ID, { device: 'wasm', dtype: 'fp32' });
+  aiProc = await aiLib.AutoProcessor.from_pretrained(MODEL_ID);
+  setStatus('Modelo listo.', 28);
+}
+
+run.addEventListener('click', async () => {
+  if (!source) return;
+  run.disabled = true;
+  let smallUrl = '';
+  try {
+    await loadAI();
+    const scale = Math.min(1, MAX_AI_SIDE / Math.max(source.naturalWidth, source.naturalHeight));
+    const tw = Math.max(1, Math.round(source.naturalWidth * scale));
+    const th = Math.max(1, Math.round(source.naturalHeight * scale));
+    const c = document.createElement('canvas'); c.width = tw; c.height = th;
+    c.getContext('2d').drawImage(source, 0, 0, tw, th);
+    const blob = await new Promise(res => c.toBlob(res, 'image/png'));
+    c.width = 0; c.height = 0;
+    smallUrl = URL.createObjectURL(blob);
+
+    setStatus('Analizando fondo con IA…', 55);
+    const raw = await aiLib.RawImage.read(smallUrl);
+    const { pixel_values } = await aiProc(raw);
+    const out = await aiMod({ input_image: pixel_values });
+    const tensor = out.logits || out.pred_mask || out.output || out.mask || Object.values(out).find(v => v && v.dims && v.data);
+    if (!tensor) throw new Error('No se obtuvo máscara del modelo.');
+
+    const mh = tensor.dims[tensor.dims.length - 2];
+    const mw = tensor.dims[tensor.dims.length - 1];
+    const plane = mw * mh;
+    const off = Math.max(0, tensor.data.length - plane);
+
+    const sm = document.createElement('canvas'); sm.width = mw; sm.height = mh;
+    const sctx = sm.getContext('2d');
+    const md = sctx.createImageData(mw, mh);
+    for (let i = 0; i < plane; i++) {
+      const prob = 1 / (1 + Math.exp(Math.max(-60, Math.min(60, -(Number(tensor.data[off + i]) || 0)))));
+      const k = i * 4;
+      md.data[k] = md.data[k + 1] = md.data[k + 2] = 255;
+      md.data[k + 3] = Math.round(prob * 255);
+    }
+    sctx.putImageData(md, 0, 0);
+
+    const full = document.createElement('canvas'); full.width = source.width; full.height = source.height;
+    const fctx = full.getContext('2d', { willReadFrequently: true });
+    fctx.drawImage(sm, 0, 0, full.width, full.height);
+    const alpha = fctx.getImageData(0, 0, full.width, full.height).data;
+    sm.width = 0; sm.height = 0; full.width = 0; full.height = 0;
+
+    matte = new Uint8ClampedArray(source.width * source.height);
+    for (let i = 0, j = 0; i < alpha.length; i += 4, j++) matte[j] = alpha[i + 3];
+
+    applyThreshold();
+    baseMask = new Uint8ClampedArray(mask);
+    history = []; show = 'result';
+    syncBtns(); renderCanvas();
+    $('reset').disabled = false;
+    setStatus('Fondo procesado. Actualizando motores…', 100);
+    scheduleTrace(20);
+    scheduleHalftone(20);
+    scheduleTiles(40);
+  } catch (e) {
+    setStatus('Error IA: ' + (e && e.message ? e.message : e), 0);
+  } finally {
+    if (smallUrl) URL.revokeObjectURL(smallUrl);
+    run.disabled = !source;
+  }
+});
+
+function applyThreshold() {
+  if (!matte) return;
+  const t = Number($('threshold').value) * 255;
+  mask = new Uint8ClampedArray(matte.length);
+  for (let i = 0; i < matte.length; i++) mask[i] = matte[i] < t ? 0 : matte[i];
+}
+
+$('threshold').oninput = () => {
+  $('tv').textContent = Number($('threshold').value).toFixed(2);
+  if (matte) { applyThreshold(); baseMask = new Uint8ClampedArray(mask); history = []; $('undo').disabled = true; renderCanvas(); scheduleTrace(60); scheduleHalftone(60); scheduleTiles(70); }
+};
+$('sectorTol').oninput = () => { $('sv').textContent = $('sectorTol').value; };
+$('eraseSector').onclick = () => { mode = 'erase'; syncBtns(); };
+$('restoreSector').onclick = () => { mode = 'restore'; syncBtns(); };
+$('showOriginal').onclick = () => { show = 'original'; syncBtns(); renderCanvas(); };
+$('showResult').onclick = () => { show = 'result'; syncBtns(); renderCanvas(); };
+$('undo').onclick = () => { if (history.length) { mask = history.pop(); renderCanvas(); $('undo').disabled = !history.length; scheduleTrace(40); scheduleHalftone(40); scheduleTiles(50); } };
+$('reset').onclick = () => { if (baseMask) { pushMaskHistory(); mask = new Uint8ClampedArray(baseMask); renderCanvas(); scheduleTrace(40); scheduleHalftone(40); scheduleTiles(50); } };
+
+function canvasPoint(e) {
+  const r = view.getBoundingClientRect();
+  if (!r.width || !r.height || !view.width || !view.height) return { x: 0, y: 0 };
+  const imgRatio = view.width / view.height;
+  const boxRatio = r.width / r.height;
+  let drawW = r.width, drawH = r.height, offX = 0, offY = 0;
+  if (boxRatio > imgRatio) {
+    drawW = r.height * imgRatio;
+    offX = (r.width - drawW) / 2;
+  } else {
+    drawH = r.width / imgRatio;
+    offY = (r.height - drawH) / 2;
+  }
+  const relX = Math.max(0, Math.min(drawW, e.clientX - r.left - offX));
+  const relY = Math.max(0, Math.min(drawH, e.clientY - r.top - offY));
+  return {
+    x: Math.max(0, Math.min(view.width - 1, Math.floor((relX / Math.max(1, drawW)) * view.width))),
+    y: Math.max(0, Math.min(view.height - 1, Math.floor((relY / Math.max(1, drawH)) * view.height)))
+  };
+}
+
+function floodSector(sx, sy, targetMode, tol) {
+  if (!source || !original || !mask) return 0;
+  const w = source.width, h = source.height, tot = w * h;
+  const vis = new Uint8Array(tot), q = new Int32Array(tot);
+  let head = 0, tail = 0, cnt = 0;
+  const start = sy * w + sx, s4 = start * 4;
+  const sr = original.data[s4], sg = original.data[s4 + 1], sb = original.data[s4 + 2];
+  const seedVis = mask[start] > 10;
+  if ((targetMode === 'erase' && !seedVis) || (targetMode === 'restore' && seedVis)) return 0;
+  const maxD = tol * 2.2, val = targetMode === 'erase' ? 0 : 255;
+  vis[start] = 1; q[tail++] = start;
+  while (head < tail) {
+    const cur = q[head++];
+    const cVis = mask[cur] > 10;
+    if ((targetMode === 'erase' && !cVis) || (targetMode === 'restore' && cVis)) continue;
+    const p4 = cur * 4;
+    if (Math.hypot(original.data[p4] - sr, original.data[p4 + 1] - sg, original.data[p4 + 2] - sb) <= maxD) {
+      mask[cur] = val; cnt++;
+      const x = cur % w, y = (cur - x) / w;
+      if (x > 0 && !vis[cur - 1]) { vis[cur - 1] = 1; q[tail++] = cur - 1; }
+      if (x < w - 1 && !vis[cur + 1]) { vis[cur + 1] = 1; q[tail++] = cur + 1; }
+      if (y > 0 && !vis[cur - w]) { vis[cur - w] = 1; q[tail++] = cur - w; }
+      if (y < h - 1 && !vis[cur + w]) { vis[cur + w] = 1; q[tail++] = cur + w; }
+    }
+  }
+  return cnt;
+}
+
+view.addEventListener('click', e => {
+  if (!source || !mask || show === 'original') return;
+  const pt = canvasPoint(e);
+  pushMaskHistory();
+  const ch = floodSector(pt.x, pt.y, mode, Number($('sectorTol').value));
+  if (!ch) { history.pop(); $('undo').disabled = !history.length; return; }
+  $('reset').disabled = false;
+  renderCanvas();
+  setStatus(mode === 'erase' ? `Sector borrado (${ch.toLocaleString()} px).` : `Sector restaurado (${ch.toLocaleString()} px).`);
+  scheduleTrace(40);
+  scheduleHalftone(40);
+  scheduleTiles(50);
+});
+
+$('download').onclick = () => {
+  if (!source || !mask || !original) return;
+  const out = document.createElement('canvas'); out.width = source.width; out.height = source.height;
+  const ox = out.getContext('2d'), im = ox.createImageData(out.width, out.height);
+  for (let i = 0, j = 0; i < original.data.length; i += 4, j++) {
+    im.data[i] = original.data[i]; im.data[i + 1] = original.data[i + 1]; im.data[i + 2] = original.data[i + 2]; im.data[i + 3] = mask[j];
+  }
+  ox.putImageData(im, 0, 0);
+  out.toBlob(b => {
+    out.width = 0; out.height = 0;
+    if (!b) return;
+    const a = document.createElement('a'), u = URL.createObjectURL(b);
+    a.href = u; a.download = 'DM-Energy-fondo-transparente.png'; a.click();
+    setTimeout(() => URL.revokeObjectURL(u), 1500);
+  }, 'image/png');
+};
+
+// MOTOR 04: ESCALADOR DE IMAGEN + NITIDEZ
+let upscaledCanvas = null;
+
+$('upSharp').oninput = () => { $('upSharpVal').textContent = Number($('upSharp').value).toFixed(2); };
+
+function applyUnsharpMask(ctx2d, w, h, amount) {
+  if (amount <= 0) return;
+  const src = ctx2d.getImageData(0, 0, w, h);
+  const s = src.data;
+  const out = ctx2d.createImageData(w, h);
+  const d = out.data;
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const idx = (y * w + x) * 4;
+      if (x === 0 || y === 0 || x === w - 1 || y === h - 1) {
+        d[idx] = s[idx]; d[idx + 1] = s[idx + 1]; d[idx + 2] = s[idx + 2]; d[idx + 3] = s[idx + 3];
+        continue;
+      }
+      for (let c = 0; c < 3; c++) {
+        const center = s[idx + c] * 5;
+        const neighbors = s[idx - 4 + c] + s[idx + 4 + c] + s[idx - w * 4 + c] + s[idx + w * 4 + c];
+        const sharpVal = center - neighbors;
+        const blended = s[idx + c] * (1 - amount) + sharpVal * amount;
+        d[idx + c] = Math.max(0, Math.min(255, Math.round(blended)));
+      }
+      d[idx + 3] = s[idx + 3];
+    }
+  }
+  ctx2d.putImageData(out, 0, 0);
+}
+
+function buildUpscaledCanvas() {
+  if (!source || !original || !mask) return null;
+  let factor = Number($('upFactor').value) || 2;
+  let nw = Math.round(source.naturalWidth * factor);
+  let nh = Math.round(source.naturalHeight * factor);
+
+  if (nw * nh > MAX_PIXELS) {
+    const safeScale = Math.sqrt(MAX_PIXELS / (source.naturalWidth * source.naturalHeight));
+    nw = Math.max(1, Math.floor(source.naturalWidth * safeScale));
+    nh = Math.max(1, Math.floor(source.naturalHeight * safeScale));
+    factor = nw / source.naturalWidth;
+  }
+
+  const base = document.createElement('canvas');
+  base.width = source.naturalWidth; base.height = source.naturalHeight;
+  const bx = base.getContext('2d');
+  const imd = bx.createImageData(base.width, base.height);
+  for (let i = 0, j = 0; i < original.data.length; i += 4, j++) {
+    imd.data[i] = original.data[i]; imd.data[i + 1] = original.data[i + 1]; imd.data[i + 2] = original.data[i + 2]; imd.data[i + 3] = mask[j];
+  }
+  bx.putImageData(imd, 0, 0);
+
+  const out = document.createElement('canvas');
+  out.width = nw; out.height = nh;
+  const ox = out.getContext('2d', { willReadFrequently: true });
+  ox.imageSmoothingEnabled = true;
+  ox.imageSmoothingQuality = 'high';
+  ox.drawImage(base, 0, 0, nw, nh);
+  base.width = 0; base.height = 0;
+
+  const sharp = Number($('upSharp').value) || 0;
+  if (sharp > 0) applyUnsharpMask(ox, nw, nh, sharp * 0.45);
+  return { canvas: out, w: nw, h: nh, factor };
+}
+
+$('upPreviewBtn').onclick = () => {
+  if (!source) return;
+  $('upStatus').textContent = 'Escalando imagen…';
+  setTimeout(() => {
+    const res = buildUpscaledCanvas();
+    if (!res) return;
+    if (upscaledCanvas) { upscaledCanvas.width = 0; upscaledCanvas.height = 0; }
+    upscaledCanvas = res.canvas;
+    const box = $('upBox');
+    box.innerHTML = '';
+    box.appendChild(upscaledCanvas);
+    $('upApplyBtn').disabled = false;
+    $('upDownloadBtn').disabled = false;
+    $('upMeta').textContent = `${res.w} × ${res.h} px (${res.factor.toFixed(1)}×)`;
+    $('upStatus').textContent = 'Vista escalada lista. Puedes aplicarla a todo el estudio o descargarla.';
+  }, 20);
+};
+
+$('upApplyBtn').onclick = () => {
+  if (!upscaledCanvas) return;
+  const w = upscaledCanvas.width, h = upscaledCanvas.height;
+  const uctx = upscaledCanvas.getContext('2d', { willReadFrequently: true });
+  const idata = uctx.getImageData(0, 0, w, h);
+  const newMask = new Uint8ClampedArray(w * h);
+  for (let i = 0, j = 0; i < idata.data.length; i += 4, j++) newMask[j] = idata.data[i + 3];
+
+  upscaledCanvas.toBlob(blob => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const im = new Image();
+    im.onload = () => {
+      if (sourceURL) URL.revokeObjectURL(sourceURL);
+      sourceURL = url;
+      loadMasterImage(im, newMask, `Imagen escalada aplicada al estudio: ${w} × ${h} px.`);
+    };
+    im.src = url;
+  }, 'image/png');
+};
+
+$('upDownloadBtn').onclick = () => {
+  if (!upscaledCanvas) return;
+  upscaledCanvas.toBlob(b => {
+    if (!b) return;
+    const a = document.createElement('a'), u = URL.createObjectURL(b);
+    a.href = u; a.download = `DM-Energy-escalado-${upscaledCanvas.width}x${upscaledCanvas.height}.png`; a.click();
+    setTimeout(() => URL.revokeObjectURL(u), 1500);
+  }, 'image/png');
+};
+
+// MOTOR 02: VECTORIZADOR + NODOS + BÉZIER + CONTORNO + CAPAS
+let shapes = [], layers = new Map(), vbBox = { x: 0, y: 0, w: 700, h: 500 };
+let selShapeId = null, selNodeIdx = null, cmds = [], vecHist = [], dragState = null;
+
+const setVecSt = t => { $('traceStatus').textContent = t; };
+$('traceColors').oninput = () => { $('traceColorsVal').textContent = $('traceColors').value; if (source && mask && original) scheduleTrace(70); };
+$('traceDetail').oninput = () => { $('traceDetailVal').textContent = Number($('traceDetail').value).toFixed(1); if (source && mask && original) scheduleTrace(70); };
+
+function hexNorm(v) {
+  if (!v) return null;
+  const s = String(v).trim().toLowerCase();
+  if (/^#[0-9a-f]{6}$/.test(s)) return s;
+  if (/^#[0-9a-f]{3}$/.test(s)) return '#' + s[1]+s[1]+s[2]+s[2]+s[3]+s[3];
+  const m = s.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+  if (m) {
+    const to2 = n => Math.max(0, Math.min(255, Number(n))).toString(16).padStart(2, '0');
+    return '#' + to2(m[1]) + to2(m[2]) + to2(m[3]);
+  }
+  return null;
+}
+
+function pushVecHist() {
+  vecHist.push({
+    shapes: JSON.parse(JSON.stringify(shapes)),
+    layers: [...layers.entries()].map(([k, v]) => [k, { ...v }])
+  });
+  if (vecHist.length > 20) vecHist.shift();
+  $('vecUndoBtn').disabled = false;
+}
+
+function parseD(d) {
+  const toks = d.match(/[MLQCZHVMmlqczhvm]|[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/g) || [];
+  const res = [];
+  let i = 0, cmd = 'M', curX = 0, curY = 0, startX = 0, startY = 0;
+  const isCmd = t => /^[MLQCZHVMmlqczhvm]$/.test(t);
+
+  while (i < toks.length) {
+    if (isCmd(toks[i])) cmd = toks[i++];
+    const rel = cmd === cmd.toLowerCase() && cmd.toLowerCase() !== 'z';
+    const u = cmd.toUpperCase();
+
+    if (u === 'Z') {
+      res.push({ type: 'Z' });
+      curX = startX; curY = startY;
+      cmd = 'L';
+    } else if (u === 'M') {
+      if (i + 1 >= toks.length) break;
+      const nx = (rel ? curX : 0) + parseFloat(toks[i]);
+      const ny = (rel ? curY : 0) + parseFloat(toks[i + 1]);
+      i += 2;
+      res.push({ type: 'M', x: nx, y: ny });
+      curX = nx; curY = ny; startX = nx; startY = ny;
+      cmd = rel ? 'l' : 'L';
+    } else if (u === 'L') {
+      if (i + 1 >= toks.length) break;
+      const nx = (rel ? curX : 0) + parseFloat(toks[i]);
+      const ny = (rel ? curY : 0) + parseFloat(toks[i + 1]);
+      i += 2;
+      res.push({ type: 'L', x: nx, y: ny });
+      curX = nx; curY = ny;
+    } else if (u === 'H') {
+      if (i >= toks.length) break;
+      const nx = (rel ? curX : 0) + parseFloat(toks[i++]);
+      res.push({ type: 'L', x: nx, y: curY });
+      curX = nx;
+    } else if (u === 'V') {
+      if (i >= toks.length) break;
+      const ny = (rel ? curY : 0) + parseFloat(toks[i++]);
+      res.push({ type: 'L', x: curX, y: ny });
+      curY = ny;
+    } else if (u === 'Q') {
+      if (i + 3 >= toks.length) break;
+      const cx = (rel ? curX : 0) + parseFloat(toks[i]);
+      const cy = (rel ? curY : 0) + parseFloat(toks[i + 1]);
+      const nx = (rel ? curX : 0) + parseFloat(toks[i + 2]);
+      const ny = (rel ? curY : 0) + parseFloat(toks[i + 3]);
+      i += 4;
+      res.push({ type: 'Q', cx, cy, x: nx, y: ny });
+      curX = nx; curY = ny;
+    } else if (u === 'C') {
+      if (i + 5 >= toks.length) break;
+      const cx1 = (rel ? curX : 0) + parseFloat(toks[i]);
+      const cy1 = (rel ? curY : 0) + parseFloat(toks[i + 1]);
+      const cx2 = (rel ? curX : 0) + parseFloat(toks[i + 2]);
+      const cy2 = (rel ? curY : 0) + parseFloat(toks[i + 3]);
+      const nx = (rel ? curX : 0) + parseFloat(toks[i + 4]);
+      const ny = (rel ? curY : 0) + parseFloat(toks[i + 5]);
+      i += 6;
+      res.push({ type: 'C', cx1, cy1, cx2, cy2, x: nx, y: ny });
+      curX = nx; curY = ny;
+    } else {
+      i++;
+    }
+  }
+  return res;
+}
+
+function buildD(list) {
+  const r = n => Math.round(n * 100) / 100;
+  return list.map(c => {
+    if (c.type === 'Z') return 'Z';
+    if (c.type === 'M' || c.type === 'L') return `${c.type} ${r(c.x)} ${r(c.y)}`;
+    if (c.type === 'Q') return `Q ${r(c.cx)} ${r(c.cy)} ${r(c.x)} ${r(c.y)}`;
+    if (c.type === 'C') return `C ${r(c.cx1)} ${r(c.cy1)} ${r(c.cx2)} ${r(c.cy2)} ${r(c.x)} ${r(c.y)}`;
+    return '';
+  }).join(' ');
+}
+
+function syncVecTools() {
+  const sh = shapes.find(s => s.id === selShapeId);
+  const ok = Boolean(sh);
+  const validNode = ok && selNodeIdx !== null && cmds[selNodeIdx] && cmds[selNodeIdx].type !== 'Z';
+  const editableNode = validNode && cmds[selNodeIdx].type !== 'M';
+  const removableNode = validNode && cmds.filter(c => c.type !== 'Z').length > 3;
+
+  $('toBezierBtn').disabled = !editableNode;
+  $('delNodeBtn').disabled = !removableNode;
+  $('deselectBtn').disabled = !ok;
+  $('strokeW').disabled = !ok;
+  $('strokeCol').disabled = !ok;
+  $('vecUndoBtn').disabled = vecHist.length === 0;
+
+  if (sh) {
+    $('strokeW').value = sh.sw;
+    $('strokeWVal').textContent = sh.sw + ' px';
+    $('strokeCol').value = sh.sc || '#00e5ff';
+    $('selInfo').textContent = validNode
+      ? `Región #${sh.id} · Nodo #${selNodeIdx} (${cmds[selNodeIdx].type}). Arrastra o usa Curva Bézier / Borrar nodo.`
+      : `Región #${sh.id} activa. Haz clic en un nodo blanco o punto rosa para editarlo.`;
+  } else {
+    $('strokeW').value = 0;
+    $('strokeWVal').textContent = '0 px';
+    $('selInfo').textContent = 'Haz clic sobre una forma del vector para seleccionarla.';
+  }
+}
+
+$('deselectBtn').onclick = () => {
+  selShapeId = null; selNodeIdx = null; cmds = [];
+  syncVecTools(); rebuildSvgDom();
+};
+
+$('vecUndoBtn').onclick = () => {
+  if (!vecHist.length) return;
+  const prevState = vecHist.pop();
+  shapes = prevState.shapes;
+  layers = new Map(prevState.layers);
+  const sh = shapes.find(s => s.id === selShapeId);
+  cmds = sh ? parseD(sh.d) : [];
+  if (selNodeIdx !== null && !cmds[selNodeIdx]) selNodeIdx = null;
+  syncVecTools(); drawLayers();
+  setVecSt('Cambio deshecho.');
+};
+
+$('toBezierBtn').onclick = () => {
+  const sh = shapes.find(s => s.id === selShapeId);
+  if (!sh || selNodeIdx === null || !cmds[selNodeIdx]) return;
+  const cur = cmds[selNodeIdx];
+  if (cur.type === 'Z' || cur.type === 'M') return;
+
+  pushVecHist();
+  let prev = { x: cur.x, y: cur.y };
+  for (let k = selNodeIdx - 1; k >= 0; k--) {
+    if (typeof cmds[k].x === 'number' && typeof cmds[k].y === 'number') {
+      prev = { x: cmds[k].x, y: cmds[k].y };
+      break;
+    }
+  }
+
+  if (cur.type === 'L' || cur.type === 'Q') {
+    cmds[selNodeIdx] = {
+      type: 'C',
+      cx1: prev.x + (cur.x - prev.x) * 0.33,
+      cy1: prev.y + (cur.y - prev.y) * 0.33 - 10,
+      cx2: prev.x + (cur.x - prev.x) * 0.66,
+      cy2: prev.y + (cur.y - prev.y) * 0.66 - 10,
+      x: cur.x, y: cur.y
+    };
+    setVecSt(`Nodo #${selNodeIdx} convertido a curva Bézier cúbica.`);
+  } else {
+    cmds[selNodeIdx] = { type: 'L', x: cur.x, y: cur.y };
+    setVecSt(`Nodo #${selNodeIdx} convertido a línea recta.`);
+  }
+
+  sh.d = buildD(cmds);
+  syncVecTools(); rebuildSvgDom();
+};
+
+$('delNodeBtn').onclick = () => {
+  const sh = shapes.find(s => s.id === selShapeId);
+  if (!sh || selNodeIdx === null || !cmds[selNodeIdx]) return;
+  if (cmds.filter(c => c.type !== 'Z').length <= 3) return;
+
+  pushVecHist();
+  cmds.splice(selNodeIdx, 1);
+  if (cmds[0] && cmds[0].type !== 'M' && typeof cmds[0].x === 'number') {
+    cmds[0] = { type: 'M', x: cmds[0].x, y: cmds[0].y };
+  }
+  selNodeIdx = null;
+  sh.d = buildD(cmds);
+  syncVecTools(); rebuildSvgDom();
+  setVecSt('Nodo eliminado.');
+};
+
+$('strokeW').onpointerdown = () => { if (shapes.some(s => s.id === selShapeId)) pushVecHist(); };
+$('strokeW').oninput = () => {
+  const sh = shapes.find(s => s.id === selShapeId);
+  if (!sh) return;
+  sh.sw = Number($('strokeW').value);
+  if (sh.sw > 0 && !sh.sc) sh.sc = $('strokeCol').value;
+  $('strokeWVal').textContent = sh.sw + ' px';
+  rebuildSvgDom();
+};
+
+$('strokeCol').onfocus = () => { if (shapes.some(s => s.id === selShapeId)) pushVecHist(); };
+$('strokeCol').oninput = () => {
+  const sh = shapes.find(s => s.id === selShapeId);
+  if (!sh) return;
+  sh.sc = $('strokeCol').value;
+  if (sh.sw === 0) { sh.sw = 1.5; $('strokeW').value = 1.5; $('strokeWVal').textContent = '1.5 px'; }
+  rebuildSvgDom();
+};
+
+function makeSvgText(withSize, onlyColor = null) {
+  const wAttr = withSize && source ? ` width="${source.naturalWidth}px" height="${source.naturalHeight}px"` : '';
+  const body = shapes.map(s => {
+    if (onlyColor && s.orig !== onlyColor) return '';
+    const ly = layers.get(s.orig);
+    if (!onlyColor && ly && !ly.vis) return '';
+    const fill = ly ? ly.col : s.orig;
+    const st = s.sw > 0 ? ` stroke="${s.sc || '#00e5ff'}" stroke-width="${s.sw}" stroke-linejoin="round"` : '';
+    return `<path data-id="${s.id}" d="${s.d}" fill="${fill}"${st}/>`;
+  }).filter(Boolean).join('\n');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vbBox.x} ${vbBox.y} ${vbBox.w} ${vbBox.h}"${wAttr}>\n${body}\n</svg>`;
+}
+
+function updateOverlayPositions(svg) {
+  const g = svg.querySelector('#vecOverlay');
+  if (!g) return;
+  const sh = shapes.find(s => s.id === selShapeId);
+  if (!sh || !cmds.length) return;
+  const dash = g.querySelector('path');
+  if (dash) dash.setAttribute('d', sh.d);
+
+  let prev = { x: 0, y: 0 };
+  cmds.forEach((c, idx) => {
+    if (c.type === 'Z') return;
+    if (c.type === 'Q') {
+      const l1 = g.querySelector(`[data-ref="q1-${idx}"]`), l2 = g.querySelector(`[data-ref="q2-${idx}"]`), hq = g.querySelector(`[data-handle="q-${idx}"]`);
+      if (l1) { l1.setAttribute('x1', prev.x); l1.setAttribute('y1', prev.y); l1.setAttribute('x2', c.cx); l1.setAttribute('y2', c.cy); }
+      if (l2) { l2.setAttribute('x1', c.x); l2.setAttribute('y1', c.y); l2.setAttribute('x2', c.cx); l2.setAttribute('y2', c.cy); }
+      if (hq) { hq.setAttribute('cx', c.cx); hq.setAttribute('cy', c.cy); }
+    } else if (c.type === 'C') {
+      const l1 = g.querySelector(`[data-ref="c1-${idx}"]`), l2 = g.querySelector(`[data-ref="c2-${idx}"]`), h1 = g.querySelector(`[data-handle="c1-${idx}"]`), h2 = g.querySelector(`[data-handle="c2-${idx}"]`);
+      if (l1) { l1.setAttribute('x1', prev.x); l1.setAttribute('y1', prev.y); l1.setAttribute('x2', c.cx1); l1.setAttribute('y2', c.cy1); }
+      if (l2) { l2.setAttribute('x1', c.x); l2.setAttribute('y1', c.y); l2.setAttribute('x2', c.cx2); l2.setAttribute('y2', c.cy2); }
+      if (h1) { h1.setAttribute('cx', c.cx1); h1.setAttribute('cy', c.cy1); }
+      if (h2) { h2.setAttribute('cx', c.cx2); h2.setAttribute('cy', c.cy2); }
+    }
+    const ha = g.querySelector(`[data-handle="a-${idx}"]`);
+    if (ha) { ha.setAttribute('cx', c.x); ha.setAttribute('cy', c.y); }
+    prev = { x: c.x, y: c.y };
+  });
+}
+
+function rebuildSvgDom() {
+  if (!shapes.length) return;
+  $('vecBox').innerHTML = makeSvgText(false);
+  const svg = $('vecBox').querySelector('svg');
+  if (!svg) return;
+
+  const scale = Math.min(700 / Math.max(1, vbBox.w), 420 / Math.max(1, vbBox.h), 1);
+  const pw = Math.max(120, Math.round(vbBox.w * scale));
+  const ph = Math.max(90, Math.round(vbBox.h * scale));
+  svg.setAttribute('width', pw); svg.setAttribute('height', ph);
+  svg.style.width = pw + 'px'; svg.style.height = ph + 'px';
+
+  svg.querySelectorAll('path').forEach(el => {
+    const id = Number(el.getAttribute('data-id'));
+    el.style.cursor = 'pointer';
+    if (id === selShapeId) el.style.filter = 'drop-shadow(0 0 2px #00e5ff)';
+    el.addEventListener('pointerdown', ev => {
+      if (dragState) return;
+      ev.stopPropagation();
+      selShapeId = id;
+      const sh = shapes.find(s => s.id === id);
+      cmds = sh ? parseD(sh.d) : [];
+      const firstEditable = cmds.findIndex(c => c.type !== 'Z' && c.type !== 'M');
+      selNodeIdx = firstEditable >= 0 ? firstEditable : null;
+      syncVecTools(); rebuildSvgDom();
+    });
+  });
+
+  const sh = shapes.find(s => s.id === selShapeId);
+  if (sh && cmds.length) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const g = document.createElementNS(ns, 'g');
+    g.id = 'vecOverlay';
+    const rA = Math.max(3.2, vbBox.w * 0.0075);
+    const rC = Math.max(2.6, vbBox.w * 0.006);
+
+    const dash = document.createElementNS(ns, 'path');
+    dash.setAttribute('d', sh.d); dash.setAttribute('fill', 'none'); dash.setAttribute('stroke', '#00e5ff');
+    dash.setAttribute('stroke-width', String(Math.max(1, vbBox.w * 0.0022)));
+    dash.setAttribute('stroke-dasharray', `${rA} ${rA * 0.7}`);
+    dash.style.pointerEvents = 'none';
+    g.appendChild(dash);
+
+    let prev = { x: 0, y: 0 };
+    cmds.forEach((c, idx) => {
+      if (c.type === 'Z') return;
+      const line = (x1, y1, x2, y2, ref) => {
+        const l = document.createElementNS(ns, 'line');
+        l.setAttribute('x1', x1); l.setAttribute('y1', y1); l.setAttribute('x2', x2); l.setAttribute('y2', y2);
+        l.setAttribute('stroke', '#ff2e93'); l.setAttribute('stroke-width', String(Math.max(0.8, vbBox.w * 0.0016)));
+        l.setAttribute('data-ref', ref); l.style.pointerEvents = 'none'; g.appendChild(l);
+      };
+      const dot = (cx, cy, r, fill, kind, hKey) => {
+        const ci = document.createElementNS(ns, 'circle');
+        ci.setAttribute('cx', cx); ci.setAttribute('cy', cy); ci.setAttribute('r', r);
+        ci.setAttribute('fill', fill); ci.setAttribute('stroke', '#080b12');
+        ci.setAttribute('stroke-width', String(Math.max(0.7, r * 0.35)));
+        ci.setAttribute('data-handle', hKey); ci.style.cursor = 'grab';
+        ci.addEventListener('pointerdown', ev => {
+          ev.stopPropagation();
+          selNodeIdx = idx; syncVecTools();
+          dragState = { svg, idx, kind, moved: false, snapSaved: false };
+          ci.setPointerCapture(ev.pointerId);
+        });
+        g.appendChild(ci);
+      };
+      if (c.type === 'Q') {
+        line(prev.x, prev.y, c.cx, c.cy, `q1-${idx}`); line(c.x, c.y, c.cx, c.cy, `q2-${idx}`);
+        dot(c.cx, c.cy, rC, '#ff2e93', 'q', `q-${idx}`);
+      } else if (c.type === 'C') {
+        line(prev.x, prev.y, c.cx1, c.cy1, `c1-${idx}`); line(c.x, c.y, c.cx2, c.cy2, `c2-${idx}`);
+        dot(c.cx1, c.cy1, rC, '#ff2e93', 'c1', `c1-${idx}`); dot(c.cx2, c.cy2, rC, '#ff2e93', 'c2', `c2-${idx}`);
+      }
+      dot(c.x, c.y, idx === selNodeIdx ? rA * 1.3 : rA, idx === selNodeIdx ? '#00e5ff' : '#ffffff', 'a', `a-${idx}`);
+      prev = { x: c.x, y: c.y };
+    });
+    svg.appendChild(g);
+  }
+}
+
+window.addEventListener('pointermove', ev => {
+  if (!dragState) return;
+  if (!dragState.snapSaved) { pushVecHist(); dragState.snapSaved = true; }
+  const r = dragState.svg.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const x = vbBox.x + ((ev.clientX - r.left) / r.width) * vbBox.w;
+  const y = vbBox.y + ((ev.clientY - r.top) / r.height) * vbBox.h;
+  const c = cmds[dragState.idx], sh = shapes.find(s => s.id === selShapeId);
+  if (!c || !sh) return;
+  if (dragState.kind === 'a') { c.x = x; c.y = y; }
+  else if (dragState.kind === 'q') { c.cx = x; c.cy = y; }
+  else if (dragState.kind === 'c1') { c.cx1 = x; c.cy1 = y; }
+  else if (dragState.kind === 'c2') { c.cx2 = x; c.cy2 = y; }
+  dragState.moved = true;
+  sh.d = buildD(cmds);
+  const pathEl = dragState.svg.querySelector(`path[data-id="${sh.id}"]`);
+  if (pathEl) pathEl.setAttribute('d', sh.d);
+  updateOverlayPositions(dragState.svg);
+});
+
+window.addEventListener('pointerup', () => {
+  if (!dragState) return;
+  if (!dragState.moved && dragState.snapSaved) { vecHist.pop(); syncVecTools(); }
+  dragState = null; rebuildSvgDom();
+});
+
+function drawLayers() {
+  const host = $('tracePalette'); host.innerHTML = '';
+  [...layers.entries()].forEach(([orig, st], i) => {
+    const d = document.createElement('div');
+    d.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px;border:1px solid #2b4055;border-radius:8px;background:#0b111b;font-size:11px';
+    const sw = document.createElement('span');
+    sw.style.cssText = `width:16px;height:16px;border-radius:4px;background:${st.col};border:1px solid #fff5`;
+    const lbl = document.createElement('span'); lbl.textContent = `Capa ${i + 1}`;
+    const pk = document.createElement('input'); pk.type = 'color'; pk.value = st.col;
+    pk.style.cssText = 'width:26px;height:22px;border:0;background:none;cursor:pointer';
+    pk.onfocus = () => pushVecHist();
+    pk.oninput = () => { st.col = pk.value.toLowerCase(); sw.style.background = st.col; rebuildSvgDom(); };
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = st.vis;
+    cb.onchange = () => { pushVecHist(); st.vis = cb.checked; rebuildSvgDom(); };
+    const dl = document.createElement('button'); dl.className = 'btn'; dl.textContent = 'SVG';
+    dl.style.cssText = 'width:auto;padding:3px 6px;font-size:10px';
+    dl.onclick = () => {
+      const u = URL.createObjectURL(new Blob([makeSvgText(true, orig)], { type: 'image/svg+xml;charset=utf-8' }));
+      const a = document.createElement('a'); a.href = u; a.download = `DM-Energy-capa-${i + 1}.svg`; a.click();
+      setTimeout(() => URL.revokeObjectURL(u), 1500);
+    };
+    d.append(sw, lbl, pk, cb, dl);
+    host.appendChild(d);
+  });
+  rebuildSvgDom();
+}
+
+function runTrace() {
+  if (!source || !mask || !original) return;
+  if (!window.ImageTracer || typeof window.ImageTracer.imagedataToSVG !== 'function') {
+    setVecSt('No cargó ImageTracer. Revisa tu conexión a internet.');
+    return;
+  }
+  $('traceRun').disabled = true;
+  setVecSt('Vectorizando…');
+  setTimeout(() => {
+    try {
+      const sc = Math.min(1, 700 / Math.max(source.naturalWidth, source.naturalHeight));
+      const w = Math.max(1, Math.round(source.naturalWidth * sc));
+      const h = Math.max(1, Math.round(source.naturalHeight * sc));
+
+      const temp = document.createElement('canvas'); temp.width = source.naturalWidth; temp.height = source.naturalHeight;
+      const tx = temp.getContext('2d', { willReadFrequently: true });
+      const imd = tx.createImageData(temp.width, temp.height);
+      for (let i = 0, j = 0; i < original.data.length; i += 4, j++) {
+        imd.data[i] = original.data[i]; imd.data[i+1] = original.data[i+1]; imd.data[i+2] = original.data[i+2]; imd.data[i+3] = mask[j];
+      }
+      tx.putImageData(imd, 0, 0);
+
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const x = c.getContext('2d', { willReadFrequently: true });
+      x.drawImage(temp, 0, 0, w, h);
+      const idata = x.getImageData(0, 0, w, h);
+      temp.width = 0; temp.height = 0; c.width = 0; c.height = 0;
+
+      const det = Number($('traceDetail').value);
+      const rawSvg = window.ImageTracer.imagedataToSVG(idata, {
+        numberofcolors: Number($('traceColors').value),
+        ltres: 0.7 * det, qtres: 0.7 * det,
+        pathomit: 8, viewbox: true, roundcoords: 2, strokewidth: 0
+      });
+      if (!rawSvg || !rawSvg.includes('<path')) throw new Error('No se generaron trazados.');
+
+      const doc = new DOMParser().parseFromString(rawSvg, 'image/svg+xml');
+      const svgEl = doc.querySelector('svg');
+      const vb = (svgEl?.getAttribute('viewBox') || `0 0 ${w} ${h}`).split(/[\s,]+/).map(Number);
+      vbBox = { x: vb[0] || 0, y: vb[1] || 0, w: vb[2] || w, h: vb[3] || h };
+
+      shapes = []; layers.clear(); selShapeId = null; selNodeIdx = null; cmds = []; vecHist = [];
+      $('vecUndoBtn').disabled = true;
+
+      let n = 1;
+      doc.querySelectorAll('path').forEach(p => {
+        const col = hexNorm(p.getAttribute('fill'));
+        const d = p.getAttribute('d');
+        if (!col || !d) return;
+        shapes.push({ id: n++, orig: col, d, sc: '#00e5ff', sw: 0 });
+        if (!layers.has(col)) layers.set(col, { col, vis: true });
+      });
+
+      syncVecTools(); drawLayers();
+      $('traceDownload').disabled = false; $('tracePng').disabled = false;
+      $('traceMeta').textContent = `${shapes.length} regiones · ${layers.size} capas`;
+      setVecSt('Vector listo. Haz clic en una forma para editar nodos, curvas Bézier o borde.');
+    } catch (e) {
+      setVecSt('Error al vectorizar: ' + (e && e.message ? e.message : e));
+    } finally {
+      $('traceRun').disabled = false;
+    }
+  }, 20);
+}
+
+$('traceRun').onclick = runTrace;
+
+$('traceDownload').onclick = () => {
+  if (!shapes.length) return;
+  const u = URL.createObjectURL(new Blob([makeSvgText(true)], { type: 'image/svg+xml;charset=utf-8' }));
+  const a = document.createElement('a'); a.href = u; a.download = 'DM-Energy-vector.svg'; a.click();
+  setTimeout(() => URL.revokeObjectURL(u), 1500);
+};
+
+$('tracePng').onclick = () => {
+  if (!shapes.length || !source) return;
+  const svgBlob = new Blob([makeSvgText(true)], { type: 'image/svg+xml;charset=utf-8' });
+  const svgUrl = URL.createObjectURL(svgBlob);
+  const im = new Image();
+  im.onload = () => {
+    const c = document.createElement('canvas'); c.width = source.naturalWidth; c.height = source.naturalHeight;
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    c.toBlob(b => {
+      if (b) { const u = URL.createObjectURL(b); const a = document.createElement('a'); a.href = u; a.download = 'DM-Energy-vector.png'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1500); }
+      URL.revokeObjectURL(svgUrl); c.width = 0; c.height = 0;
+    }, 'image/png');
+  };
+  im.onerror = () => { URL.revokeObjectURL(svgUrl); setVecSt('No se pudo convertir el SVG a PNG.'); };
+  im.src = svgUrl;
+};
+
+// MOTOR 03: CREADOR DE SEMITONOS Y PUNTILLISMO
+function getSmoothedSourceData() {
+  const w = source.naturalWidth, h = source.naturalHeight;
+  const smoothPx = Number($('htSmooth').value) || 0;
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  const imd = x.createImageData(w, h);
+  for (let i = 0, j = 0; i < original.data.length; i += 4, j++) {
+    imd.data[i] = original.data[i]; imd.data[i + 1] = original.data[i + 1]; imd.data[i + 2] = original.data[i + 2]; imd.data[i + 3] = mask[j];
+  }
+  x.putImageData(imd, 0, 0);
+  if (smoothPx > 0) {
+    const sc = document.createElement('canvas'); sc.width = w; sc.height = h;
+    const sx = sc.getContext('2d', { willReadFrequently: true });
+    sx.filter = `blur(${smoothPx}px)`; sx.drawImage(c, 0, 0);
+    const out = sx.getImageData(0, 0, w, h);
+    c.width = 0; c.height = 0; sc.width = 0; sc.height = 0;
+    return out;
+  }
+  const out = x.getImageData(0, 0, w, h);
+  c.width = 0; c.height = 0;
+  return out;
+}
+
+function sampleCellAvg(data, w, h, cx, cy, radiusPx) {
+  const rad = Math.max(1, Math.ceil(radiusPx));
+  const x0 = Math.max(0, Math.floor(cx - rad)), x1 = Math.min(w - 1, Math.ceil(cx + rad));
+  const y0 = Math.max(0, Math.floor(cy - rad)), y1 = Math.min(h - 1, Math.ceil(cy + rad));
+
+  let sumW = 0, sumLum = 0, sumR = 0, sumG = 0, sumB = 0, sumA = 0;
+  for (let y = y0; y <= y1; y++) {
+    for (let x = x0; x <= x1; x++) {
+      const dx = (x - cx) / rad, dy = (y - cy) / rad, d2 = dx * dx + dy * dy;
+      if (d2 > 1.2) continue;
+      const wt = Math.max(0.1, 1 - d2 * 0.65);
+      const k = (y * w + x) * 4;
+      const a = data[k + 3] / 255;
+      const r = data[k], g = data[k + 1], b = data[k + 2];
+      const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+      sumW += wt; sumLum += lum * wt; sumR += r * wt; sumG += g * wt; sumB += b * wt; sumA += a * wt;
+    }
+  }
+  if (!sumW) return { lum: 1, r: 255, g: 255, b: 255, alpha: 0 };
+  return { lum: sumLum / sumW, r: Math.round(sumR / sumW), g: Math.round(sumG / sumW), b: Math.round(sumB / sumW), alpha: sumA / sumW };
+}
+
+function computeHalftonePoints(targetW, targetH) {
+  const step = Math.max(4, Number($('htCell').value) || 9);
+  const rad = ((Number($('htAngle').value) || 45) * Math.PI) / 180;
+  const gain = Number($('htGain').value) || 1.15;
+  const style = $('htStyle').value, colorMode = $('htColorMode').value, ink = $('htInk').value || '#ffffff';
+
+  const w = source.naturalWidth, h = source.naturalHeight;
+  const sx = w / targetW, sy = h / targetH;
+  const sampleData = getSmoothedSourceData().data;
+
+  const cos = Math.cos(rad), sin = Math.sin(rad);
+  const cx0 = targetW / 2, cy0 = targetH / 2;
+  const diag = Math.hypot(targetW, targetH);
+  const maxDotRadius = (step * 0.707) * 0.56;
+  const pts = [];
+
+  for (let gy = -diag / 2; gy <= diag / 2; gy += step) {
+    for (let gx = -diag / 2; gx <= diag / 2; gx += step) {
+      const px = cx0 + gx * cos - gy * sin;
+      const py = cy0 + gx * sin + gy * cos;
+      if (px < -step || px > targetW + step || py < -step || py > targetH + step) continue;
+
+      const avg = sampleCellAvg(sampleData, w, h, Math.max(0, Math.min(w - 1, px * sx)), Math.max(0, Math.min(h - 1, py * sy)), step * sx * 0.55);
+      if (avg.alpha < 0.08) continue;
+
+      const baseTone = style === 'inverted' ? avg.lum : (1 - avg.lum);
+      const shaped = Math.pow(Math.max(0, Math.min(1, baseTone)), 1 / gain);
+      const density = shaped * Math.min(1, avg.alpha * 1.15);
+      if (density <= 0.025) continue;
+
+      let dcx = px, dcy = py;
+      if (style === 'stipple') {
+        dcx += Math.sin(gx * 12.9898 + gy * 78.233) * step * 0.32;
+        dcy += Math.cos(gx * 39.346 + gy * 11.135) * step * 0.32;
+      }
+
+      const radius = Math.max(0.35, maxDotRadius * Math.sqrt(density));
+      const fill = colorMode === 'sample' ? `rgb(${avg.r},${avg.g},${avg.b})` : ink;
+      const alpha = style === 'stipple' ? Math.min(1, 0.4 + density * 0.6) : 1;
+      pts.push({ x: dcx, y: dcy, r: radius, fill, alpha });
+    }
+  }
+  return pts;
+}
+
+function drawHalftoneToCanvas(w, h) {
+  const pts = computeHalftonePoints(w, h);
+  const canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  const hctx = canvas.getContext('2d');
+  const bgMode = $('htBgMode').value;
+  if (bgMode === 'dark') { hctx.fillStyle = '#080b12'; hctx.fillRect(0, 0, w, h); }
+  else if (bgMode === 'light') { hctx.fillStyle = '#ffffff'; hctx.fillRect(0, 0, w, h); }
+  for (const p of pts) {
+    hctx.save();
+    hctx.globalAlpha = p.alpha;
+    hctx.fillStyle = p.fill;
+    hctx.beginPath();
+    hctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    hctx.fill();
+    hctx.restore();
+  }
+  return { canvas, pts };
+}
+
+function renderHalftone() {
+  if (!source || !mask || !original) return;
+  const maxPrev = 820;
+  const sc = Math.min(1, maxPrev / Math.max(source.naturalWidth, source.naturalHeight));
+  const w = Math.max(1, Math.round(source.naturalWidth * sc));
+  const h = Math.max(1, Math.round(source.naturalHeight * sc));
+  const { canvas, pts } = drawHalftoneToCanvas(w, h);
+
+  if (lastHtCanvas && lastHtCanvas !== canvas) { lastHtCanvas.width = 0; lastHtCanvas.height = 0; }
+  lastHtCanvas = canvas;
+  const box = $('htBox');
+  box.innerHTML = '';
+  box.appendChild(canvas);
+
+  $('htDlPng').disabled = false; $('htDlSvg').disabled = false;
+  $('htMeta').textContent = `${pts.length.toLocaleString()} puntos · celda ${$('htCell').value}px · ${$('htAngle').value}°`;
+  $('htStatus').textContent = 'Semitono renderizado con promediado por celda.';
+  if ($('tileSource').value === 'halftone') scheduleTiles(50);
+}
+
+['htStyle', 'htColorMode', 'htBgMode'].forEach(id => { $(id).onchange = () => { if (source) scheduleHalftone(20); }; });
+$('htCell').oninput = () => { $('htCellVal').textContent = $('htCell').value + ' px'; if (source) scheduleHalftone(40); };
+$('htAngle').oninput = () => { $('htAngleVal').textContent = $('htAngle').value + '°'; if (source) scheduleHalftone(40); };
+$('htGain').oninput = () => { $('htGainVal').textContent = Number($('htGain').value).toFixed(2); if (source) scheduleHalftone(40); };
+$('htSmooth').oninput = () => { $('htSmoothVal').textContent = Number($('htSmooth').value).toFixed(1) + ' px'; if (source) scheduleHalftone(50); };
+$('htInk').oninput = () => { if (source) scheduleHalftone(30); };
+
+$('htDlPng').onclick = () => {
+  if (!source || !mask || !original) return;
+  const { canvas } = drawHalftoneToCanvas(source.naturalWidth, source.naturalHeight);
+  canvas.toBlob(b => {
+    canvas.width = 0; canvas.height = 0;
+    if (!b) return;
+    const a = document.createElement('a'), u = URL.createObjectURL(b);
+    a.href = u; a.download = 'DM-Energy-semitono.png'; a.click();
+    setTimeout(() => URL.revokeObjectURL(u), 1500);
+  }, 'image/png');
+};
+
+$('htDlSvg').onclick = () => {
+  if (!source || !mask || !original) return;
+  const w = source.naturalWidth, h = source.naturalHeight;
+  const pts = computeHalftonePoints(w, h);
+  const r2 = n => Math.round(n * 100) / 100;
+  const bgMode = $('htBgMode').value;
+  const bgRect = bgMode === 'dark' ? `<rect x="0" y="0" width="${w}" height="${h}" fill="#080b12"/>\n` : bgMode === 'light' ? `<rect x="0" y="0" width="${w}" height="${h}" fill="#ffffff"/>\n` : '';
+  const circles = pts.map(p => `<circle cx="${r2(p.x)}" cy="${r2(p.y)}" r="${r2(p.r)}" fill="${p.fill}"${p.alpha < 1 ? ` opacity="${r2(p.alpha)}"` : ''}/>`).join('\n');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}px" height="${h}px">\n${bgRect}${circles}\n</svg>`;
+  const u = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+  const a = document.createElement('a'); a.href = u; a.download = 'DM-Energy-semitono.svg'; a.click();
+  setTimeout(() => URL.revokeObjectURL(u), 1500);
+};
+
+// MOTOR 05: DIVISOR MULTIPÁGINA PARA SUBLIMACIÓN (CON MARGEN DE SOLAPE REAL)
+const PAPERS_CM = {
+  a4: { w: 21.0, h: 29.7, name: 'A4' },
+  letter: { w: 21.59, h: 27.94, name: 'Carta' }
+};
+
+function getTileBaseCanvas() {
+  if (!source || !original || !mask) return null;
+  if ($('tileSource').value === 'halftone') {
+    return drawHalftoneToCanvas(source.naturalWidth, source.naturalHeight).canvas;
+  }
+  const c = document.createElement('canvas');
+  c.width = source.naturalWidth; c.height = source.naturalHeight;
+  const x = c.getContext('2d');
+  const imd = x.createImageData(c.width, c.height);
+  for (let i = 0, j = 0; i < original.data.length; i += 4, j++) {
+    imd.data[i] = original.data[i]; imd.data[i + 1] = original.data[i + 1]; imd.data[i + 2] = original.data[i + 2]; imd.data[i + 3] = mask[j];
+  }
+  x.putImageData(imd, 0, 0);
+  return c;
+}
+
+function getTileGridInfo() {
+  const base = getTileBaseCanvas();
+  if (!base) return null;
+  const totalWcm = Math.max(5, Math.min(200, Number($('tileWidthCm').value) || 28));
+  const totalHcm = totalWcm * (base.height / base.width);
+  const paper = PAPERS_CM[$('tilePaper').value] || PAPERS_CM.a4;
+  const orient = $('tileOrient').value;
+  const pageWcm = orient === 'portrait' ? paper.w : paper.h;
+  const pageHcm = orient === 'portrait' ? paper.h : paper.w;
+  const overlapCm = (Number($('tileOverlap').value) || 10) / 10;
+
+  const stepWcm = Math.max(3, pageWcm - overlapCm);
+  const stepHcm = Math.max(3, pageHcm - overlapCm);
+  const cols = Math.max(1, Math.ceil(Math.max(0, totalWcm - overlapCm) / stepWcm));
+  const rows = Math.max(1, Math.ceil(Math.max(0, totalHcm - overlapCm) / stepHcm));
+
+  return { base, totalWcm, totalHcm, pageWcm, pageHcm, overlapCm, stepWcm, stepHcm, cols, rows, mirror: $('tileMirror').checked };
+}
+
+function renderTiles() {
+  const info = getTileGridInfo();
+  if (!info) return;
+  const { base, totalWcm, totalHcm, pageWcm, pageHcm, overlapCm, stepWcm, stepHcm, cols, rows, mirror } = info;
+
+  const prevMaxW = 680;
+  const sc = Math.min(1, prevMaxW / base.width);
+  const pw = Math.max(120, Math.round(base.width * sc));
+  const ph = Math.max(90, Math.round(base.height * sc));
+
+  const prev = document.createElement('canvas');
+  prev.width = pw; prev.height = ph;
+  const pctx = prev.getContext('2d');
+  pctx.save();
+  if (mirror) { pctx.translate(pw, 0); pctx.scale(-1, 1); }
+  pctx.drawImage(base, 0, 0, pw, ph);
+  pctx.restore();
+
+  const pxPerCmX = pw / totalWcm;
+  const pxPerCmY = ph / totalHcm;
+  const ovPxX = overlapCm * pxPerCmX;
+  const ovPxY = overlapCm * pxPerCmY;
+
+  pctx.font = 'bold 12px system-ui, sans-serif';
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const x = c * stepWcm * pxPerCmX;
+      const y = r * stepHcm * pxPerCmY;
+      const w = pageWcm * pxPerCmX;
+      const h = pageHcm * pxPerCmY;
+
+      if (c > 0 && ovPxX > 0) {
+        pctx.fillStyle = 'rgba(255, 46, 147, 0.16)';
+        pctx.fillRect(x, y, Math.min(ovPxX, w), h);
+      }
+      if (r > 0 && ovPxY > 0) {
+        pctx.fillStyle = 'rgba(255, 46, 147, 0.16)';
+        pctx.fillRect(x, y, w, Math.min(ovPxY, h));
+      }
+
+      pctx.strokeStyle = '#00e5ff';
+      pctx.lineWidth = 1.5;
+      pctx.setLineDash([6, 4]);
+      pctx.strokeRect(x, y, w, h);
+      pctx.setLineDash([]);
+
+      pctx.fillStyle = 'rgba(8, 11, 18, 0.82)';
+      pctx.fillRect(x + 4, y + 4, 54, 20);
+      pctx.fillStyle = '#00e5ff';
+      pctx.fillText(`F${r + 1}-C${c + 1}`, x + 9, y + 18);
+    }
+  }
+
+  const box = $('tileBox');
+  box.innerHTML = '';
+  box.appendChild(prev);
+
+  const list = $('tileList');
+  list.innerHTML = '';
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const btn = document.createElement('button');
+      btn.className = 'btn';
+      btn.textContent = `Descargar Hoja F${r + 1}-C${c + 1}`;
+      btn.onclick = () => downloadSingleTile(r, c);
+      list.appendChild(btn);
+    }
+  }
+
+  base.width = 0; base.height = 0;
+  const totalPages = rows * cols;
+  $('tileMeta').textContent = `${totalWcm.toFixed(1)} × ${totalHcm.toFixed(1)} cm · Solape ${$('tileOverlap').value} mm · ${rows}×${cols} (${totalPages} hoja${totalPages > 1 ? 's' : ''})`;
+  $('tileStatus').textContent = `Cada hoja incluye ${$('tileOverlap').value} mm de solape repetido para encimar sin dejar corte visible.`;
+}
+
+function downloadSingleTile(rowIdx, colIdx) {
+  const info = getTileGridInfo();
+  if (!info) return;
+  const { base, totalWcm, totalHcm, pageWcm, pageHcm, overlapCm, stepWcm, stepHcm, mirror } = info;
+
+  const DPI = 300;
+  const CM_TO_IN = 1 / 2.54;
+  const pagePxW = Math.round(pageWcm * CM_TO_IN * DPI);
+  const pagePxH = Math.round(pageHcm * CM_TO_IN * DPI);
+
+  const fullDesign = document.createElement('canvas');
+  fullDesign.width = base.width; fullDesign.height = base.height;
+  const fctx = fullDesign.getContext('2d');
+  if (mirror) { fctx.translate(base.width, 0); fctx.scale(-1, 1); }
+  fctx.drawImage(base, 0, 0);
+
+  const pxPerCmX = base.width / totalWcm;
+  const pxPerCmY = base.height / totalHcm;
+  const startCmX = Math.max(0, colIdx * stepWcm);
+  const startCmY = Math.max(0, rowIdx * stepHcm);
+
+  const srcX = startCmX * pxPerCmX;
+  const srcY = startCmY * pxPerCmY;
+  const srcW = pageWcm * pxPerCmX;
+  const srcH = pageHcm * pxPerCmY;
+
+  const pageCanvas = document.createElement('canvas');
+  pageCanvas.width = pagePxW; pageCanvas.height = pagePxH;
+  const pg = pageCanvas.getContext('2d');
+  pg.fillStyle = '#ffffff';
+  pg.fillRect(0, 0, pagePxW, pagePxH);
+
+  const drawW = Math.min(srcW, Math.max(0, base.width - srcX));
+  const drawH = Math.min(srcH, Math.max(0, base.height - srcY));
+  if (drawW > 0 && drawH > 0) {
+    const destW = (drawW / srcW) * pagePxW;
+    const destH = (drawH / srcH) * pagePxH;
+    pg.drawImage(fullDesign, srcX, srcY, drawW, drawH, 0, 0, destW, destH);
+  }
+
+  const ovPxX = (overlapCm / pageWcm) * pagePxW;
+  const ovPxY = (overlapCm / pageHcm) * pagePxH;
+  pg.strokeStyle = 'rgba(0, 180, 216, 0.45)';
+  pg.lineWidth = 2;
+  pg.setLineDash([10, 8]);
+  if (colIdx > 0 && ovPxX > 0) {
+    pg.beginPath(); pg.moveTo(ovPxX, 0); pg.lineTo(ovPxX, pagePxH); pg.stroke();
+  }
+  if (rowIdx > 0 && ovPxY > 0) {
+    pg.beginPath(); pg.moveTo(0, ovPxY); pg.lineTo(pagePxW, ovPxY); pg.stroke();
+  }
+  pg.setLineDash([]);
+
+  pg.fillStyle = '#333333';
+  pg.font = 'bold 24px system-ui, sans-serif';
+  pg.fillText(`DM ENERGY · Hoja F${rowIdx + 1}-C${colIdx + 1} · Solape ${$('tileOverlap').value}mm (${mirror ? 'Espejo' : 'Normal'})`, 24, pagePxH - 20);
+
+  pageCanvas.toBlob(b => {
+    base.width = 0; base.height = 0;
+    fullDesign.width = 0; fullDesign.height = 0;
+    pageCanvas.width = 0; pageCanvas.height = 0;
+    if (!b) return;
+    const a = document.createElement('a'), u = URL.createObjectURL(b);
+    a.href = u; a.download = `DM-Energy-Sublimacion-F${rowIdx + 1}-C${colIdx + 1}.png`; a.click();
+    setTimeout(() => URL.revokeObjectURL(u), 1500);
+  }, 'image/png');
+}
+
+['tileSource', 'tilePaper', 'tileOrient', 'tileMirror'].forEach(id => {
+  $(id).onchange = () => { if (source) scheduleTiles(20); };
+});
+$('tileWidthCm').oninput = () => { if (source) scheduleTiles(50); };
+$('tileOverlap').oninput = () => { $('tileOverlapVal').textContent = $('tileOverlap').value + ' mm'; if (source) scheduleTiles(40); };
+$('tileRenderBtn').onclick = renderTiles;
+</script>
+</body>
+</html>
