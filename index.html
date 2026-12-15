@@ -769,10 +769,10 @@ html,body{margin:0;min-height:100%;background:#0b0f19;color:#e5e7eb}
             const repo = repoInfo();
             if (!repo) throw new Error('norepo');
             const r = await fetch('https://api.github.com/repos/' + repo + '/contents/' + folder + (CONFIG.BRANCH ? '?ref=' + CONFIG.BRANCH : ''));
-            if (r.status === 404) return [];
-            if (!r.ok) throw new Error('api');
+            if (r.status === 404) { const e = new Error('notfound'); e.url = r.url; e.empty = true; throw e; }
+            if (!r.ok) { const e = new Error('api'); e.status = r.status; e.url = r.url; throw e; }
             const names = (await r.json()).filter(f => f.type === 'file' && /\.(png|jpe?g|webp|gif|svg)$/i.test(f.name)).map(f => f.name);
-            try { sessionStorage.setItem(key, JSON.stringify(names)); } catch (e) {}
+            if (names.length) { try { sessionStorage.setItem(key, JSON.stringify(names)); } catch (e) {} }
             return names;
         }
         const note = (msg) => `<p class="my-auto text-sm text-gray-400 text-center max-w-md">${msg}</p>`;
@@ -845,9 +845,12 @@ html,body{margin:0;min-height:100%;background:#0b0f19;color:#e5e7eb}
                 try { names = await listImages(folder); }
                 catch (e) {
                     if (token !== galleryToken) return;
-                    box.innerHTML = note(e.message === 'norepo'
-                        ? 'Para ver las galerías, publica la página en GitHub Pages o escribe tu repositorio en CONFIG.REPO.'
-                        : 'No se pudo cargar la galería. Intenta de nuevo en unos minutos.');
+                    const repoName = repoInfo() || '(sin repositorio)';
+                    const dbg = '<br><span class="text-[11px] text-gray-500 break-all">Repositorio: ' + repoName + ' · Carpeta: ' + folder + (e.status ? ' · Error HTTP ' + e.status : '') + (e.url ? '<br>' + e.url : '') + '</span>';
+                    if (e.message === 'norepo') box.innerHTML = note('No se sabe de qué repositorio leer. Escribe tu repositorio en CONFIG.REPO.' + dbg);
+                    else if (e.message === 'notfound') box.innerHTML = note('GitHub no encontró la carpeta <b class="text-gray-200">' + folder + '</b>. Revisa que el nombre sea exacto (minúsculas, sin tildes) y que el repositorio sea público.' + dbg);
+                    else if (e.status === 403 || e.status === 429) box.innerHTML = note('GitHub limitó temporalmente las consultas (límite por hora). Espera un rato y recarga.' + dbg);
+                    else box.innerHTML = note('No se pudo cargar la galería. Intenta de nuevo en unos minutos.' + dbg);
                     return;
                 }
                 if (token !== galleryToken) return;
