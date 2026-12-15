@@ -1,0 +1,21 @@
+CARPETA DE MODELOS GLB DE MOCKUPS 3D
+
+Sube aquí los 10 archivos GLB, conservando exactamente sus nombres:
+
+Tazas:
+- mug-mockup.glb
+- mug-mockup (1).glb
+
+Camisetas:
+- tshirt-mockup.glb
+- tshirt-mockup (1).glb
+- tshirt-mockup (2).glb
+- tshirt-mockup (3).glb
+- tshirt-mockup (4).glb
+
+Hoodies:
+- hoodie-mockup.glb
+- hoodie-mockup (1).glb
+- hoodie-mockup (2).glb
+
+No renombres los archivos ni cambies la carpeta. El motor los solicita desde esta ubicación.
