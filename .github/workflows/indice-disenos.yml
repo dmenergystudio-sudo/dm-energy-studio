@@ -1,0 +1,39 @@
+name: Indice de disenos
+
+# Genera designs-index.json con la lista de imagenes de cada carpeta de designs/.
+# Asi la pagina no depende del limite de consultas de la API de GitHub.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'designs/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  indice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Crear designs-index.json
+        run: |
+          python3 - <<'EOF'
+          import os, json
+          idx = {}
+          for root, dirs, files in os.walk('designs'):
+              imgs = sorted(f for f in files if f.lower().endswith(('.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg')))
+              if imgs:
+                  idx[root.replace(os.sep, '/')] = imgs
+          with open('designs-index.json', 'w', encoding='utf-8') as fh:
+              json.dump(idx, fh, ensure_ascii=False, separators=(',', ':'))
+          EOF
+
+      - name: Guardar cambios
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add designs-index.json
+          git diff --cached --quiet || (git commit -m "Actualizar indice de disenos" && git push)
