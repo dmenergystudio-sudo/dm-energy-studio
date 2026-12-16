@@ -421,6 +421,10 @@ html,body{margin:0;min-height:100%;background:#0b0f19;color:#e5e7eb}
                         <button type="button" onclick="goHomeBanner(0)" class="home-banner-dot w-3 h-3 rounded-full bg-cyan-400" aria-label="Mostrar primer banner"></button>
                         <button type="button" onclick="goHomeBanner(1)" class="home-banner-dot w-3 h-3 rounded-full bg-gray-600" aria-label="Mostrar segundo banner"></button>
                     </div>
+                    <div id="homeGallery" class="hidden w-full mt-2">
+                        <div class="dm-gallery-search"><input id="homeSearch" type="search" placeholder="Buscar diseños..." autocomplete="off" oninput="renderHomeGallery()"></div>
+                        <div id="homeGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+                    </div>
                 </section>
 
             </div>
@@ -434,16 +438,17 @@ html,body{margin:0;min-height:100%;background:#0b0f19;color:#e5e7eb}
             LOGO: 'logo.png',                 // sube tu logo con este nombre junto al index.html
             REPO: 'dmenergystudio-sudo/dm-energy-studio', // repositorio de GitHub (las galerías se leen de aquí, sea cual sea la dirección de la página)
             BRANCH: '',                       // vacío = rama principal
+            HOME_FOLDER: 'designs/inicio',    // carpeta del repositorio con las imágenes que se ven en Inicio (vacía o inexistente = no se muestra)
             ALLOWED_EMAILS: [],               // ej: ['micorreo@gmail.com'] — vacío = puede entrar cualquiera
             SUPABASE_URL: 'https://lsinapwvnkwukxwzsbqb.supabase.co',        // Supabase > Project Settings > API > Project URL
             SUPABASE_ANON_KEY: 'sb_publishable_P7SeuQg1t-WueFnm4RADcQ_J4PBWyyZ', // Supabase > Project Settings > API > anon public (NUNCA la service_role)
-            WHATSAPP: '51999999999'           // tu número con código de país, sin + ni espacios (para pedir activación)
+            WHATSAPP: '51912355741'           // tu número con código de país, sin + ni espacios (para pedir activación)
         };
         const sb = (window.supabase && !CONFIG.SUPABASE_URL.startsWith('PEGA'))
             ? window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY) : null;
         // Cada ítem: ['Texto', 'carpeta de la galería', 'enlace externo (opcional)', 'icono']; las herramientas se enrutan a sus motores integrados.
         // Con enlace externo se abre en pestaña nueva; sin enlace ni carpeta muestra "Próximamente"
-        const MENU = [{"n":"Inicio","i":"fa-house","c":"cyan","d":1,"it":[["Inicio","__home","",""]]},{"n":"Camisetas","i":"fa-shirt","c":"cyan","it":[["Animes","designs/camisetas/animes","",""],["Año Nuevo","designs/camisetas/ano-nuevo","",""],["Autos y motos","designs/camisetas/autos-y-motos","",""],["Deportes","designs/camisetas/deportes","",""],["Día de la madre","designs/camisetas/dia-de-la-madre","",""],["Día de la mujer","designs/camisetas/dia-de-la-mujer","",""],["Día del maestro","designs/camisetas/dia-del-maestro","",""],["Día del niño","designs/camisetas/dia-del-nino","",""],["Día del padre","designs/camisetas/dia-del-padre","",""],["Gym","designs/camisetas/gym","",""],["Halloween","designs/camisetas/halloween","",""],["Marcas","designs/camisetas/marcas","",""],["Navidad","designs/camisetas/navidad","",""],["Películas y series","designs/camisetas/peliculas-y-series","",""],["Pride","designs/camisetas/pride","",""],["Religión","designs/camisetas/religion","",""],["Artistas y bandas","designs/camisetas/artistas-y-bandas","",""],["San Valentín","designs/camisetas/san-valentin","",""],["Urbanos","designs/camisetas/urbanos","",""],["Variados","designs/camisetas/variados","",""],["Graduados","designs/camisetas/graduados","",""]]},{"n":"Tazas y termos","i":"fa-mug-hot","c":"cyan","d":1,"it":[["Tazas y termos","designs/tazas-y-termos","",""]]},{"n":"Underwears","i":"fa-socks","c":"cyan","d":1,"it":[["Underwears","designs/underwears","",""]]},{"n":"Celulares","i":"fa-mobile-screen","c":"cyan","d":1,"it":[["Celulares","designs/celulares","",""]]},{"n":"Hoodies","i":"fa-shirt","c":"cyan","d":1,"it":[["Hoodies","designs/hoodies","",""]]},{"n":"Otros","i":"fa-folder","c":"cyan","d":1,"it":[["Otros","designs/otros","",""]]},{"n":"Herramientas","i":"fa-toolbox","c":"pink","it":[["Escalador IA","","","fa-wand-magic-sparkles"],["Mi Metro DTF","","","fa-wand-magic-sparkles"],["Personalizar Tamaño","","","fa-wand-magic-sparkles"],["Mockups T-Shirt","","","fa-wand-magic-sparkles"],["Quitador de Fondo","","","fa-wand-magic-sparkles"],["Corrector de Bordes Blancos","","","fa-wand-magic-sparkles"],["Creador de Sticker UV","","","fa-wand-magic-sparkles"],["Semitonos y Puntillismo","","","fa-wand-magic-sparkles"],["Sublimación Multipágina","","","fa-wand-magic-sparkles"],["Vectorizer AI","","","fa-wand-magic-sparkles"],["Serigrafía DM","","","fa-layer-group"]]},{"n":"Instaladores","i":"fa-laptop-code","c":"yellow","it":[["Adobe Illustrator","","https://drive.google.com/drive/folders/14zH0NCITB8k8m9tJHdx1J9Uro9ygPKyp","fa-download"],["Adobe Photoshop","","https://drive.google.com/drive/folders/1bsuLhaR7fHBriZSE02C-hj_I9OfZGnFU","fa-download"],["Gigapixel","","https://drive.google.com/drive/folders/1qdw-RpecusDKhNppOIXohyR50DDXQQir","fa-download"],["Vector Magic","","https://drive.google.com/drive/folders/1qaGDP89NzMjuSU8kILx_NtgsaGrx-hnW","fa-download"],["Imageye","","https://drive.google.com/drive/folders/1wfB9yMtaBXOQgTzfbCQZWMEBU-lNoLGY","fa-download"]]}];
+        const MENU = [{"n":"Inicio","i":"fa-house","c":"cyan","d":1,"it":[["Inicio","__home","",""]]},{"n":"Camisetas","i":"fa-shirt","c":"cyan","it":[["Animes","designs/camisetas/animes","",""],["Año Nuevo","designs/camisetas/ano-nuevo","",""],["Autos y motos","designs/camisetas/autos-y-motos","",""],["Deportes","designs/camisetas/deportes","",""],["Día de la madre","designs/camisetas/dia-de-la-madre","",""],["Día de la mujer","designs/camisetas/dia-de-la-mujer","",""],["Día del maestro","designs/camisetas/dia-del-maestro","",""],["Día del niño","designs/camisetas/dia-del-nino","",""],["Día del padre","designs/camisetas/dia-del-padre","",""],["Gym","designs/camisetas/gym","",""],["Halloween","designs/camisetas/halloween","",""],["Marcas","designs/camisetas/marcas","",""],["Navidad","designs/camisetas/navidad","",""],["Películas y series","designs/camisetas/peliculas-y-series","",""],["Religión","designs/camisetas/religion","",""],["Artistas y bandas","designs/camisetas/artistas-y-bandas","",""],["San Valentín","designs/camisetas/san-valentin","",""],["Urbanos","designs/camisetas/urbanos","",""],["Variados","designs/camisetas/variados","",""],["Graduados","designs/camisetas/graduados","",""]]},{"n":"Tazas y termos","i":"fa-mug-hot","c":"cyan","d":1,"it":[["Tazas y termos","designs/tazas-y-termos","",""]]},{"n":"Underwears","i":"fa-socks","c":"cyan","d":1,"it":[["Underwears","designs/underwears","",""]]},{"n":"Celulares","i":"fa-mobile-screen","c":"cyan","d":1,"it":[["Celulares","designs/celulares","",""]]},{"n":"Hoodies","i":"fa-shirt","c":"cyan","d":1,"it":[["Hoodies","designs/hoodies","",""]]},{"n":"Otros","i":"fa-folder","c":"cyan","d":1,"it":[["Otros","designs/otros","",""]]},{"n":"Herramientas","i":"fa-toolbox","c":"pink","it":[["Escalador IA","","","fa-wand-magic-sparkles"],["Mi Metro DTF","","","fa-wand-magic-sparkles"],["Personalizar Tamaño","","","fa-wand-magic-sparkles"],["Mockups T-Shirt","","","fa-wand-magic-sparkles"],["Quitador de Fondo","","","fa-wand-magic-sparkles"],["Corrector de Bordes Blancos","","","fa-wand-magic-sparkles"],["Creador de Sticker UV","","","fa-wand-magic-sparkles"],["Semitonos y Puntillismo","","","fa-wand-magic-sparkles"],["Sublimación Multipágina","","","fa-wand-magic-sparkles"],["Vectorizer AI","","","fa-wand-magic-sparkles"],["Serigrafía DM","","","fa-layer-group"]]},{"n":"Instaladores","i":"fa-laptop-code","c":"yellow","it":[["Adobe Illustrator","","https://drive.google.com/drive/folders/14zH0NCITB8k8m9tJHdx1J9Uro9ygPKyp","fa-download"],["Adobe Photoshop","","https://drive.google.com/drive/folders/1bsuLhaR7fHBriZSE02C-hj_I9OfZGnFU","fa-download"],["Gigapixel","","https://drive.google.com/drive/folders/1qdw-RpecusDKhNppOIXohyR50DDXQQir","fa-download"],["Vector Magic","","https://drive.google.com/drive/folders/1qaGDP89NzMjuSU8kILx_NtgsaGrx-hnW","fa-download"],["Imageye","","https://drive.google.com/drive/folders/1wfB9yMtaBXOQgTzfbCQZWMEBU-lNoLGY","fa-download"]]}];
         // ==================================================
 
         // Carga de Logo Dinámico
@@ -502,6 +507,7 @@ html,body{margin:0;min-height:100%;background:#0b0f19;color:#e5e7eb}
             repoLogo.src = CONFIG.LOGO;
 
             renderMenu();
+            loadHomeGallery();
             restoreSession();
 
             // Los enlaces href="#" no deben saltar al inicio de la página
@@ -729,6 +735,31 @@ html,body{margin:0;min-height:100%;background:#0b0f19;color:#e5e7eb}
             yellow:  ['text-yellow-400','hover:text-yellow-400','border-yellow-500/30']
         };
         const WELCOME = document.getElementById('viewer-content').innerHTML;
+        // ---- Galería de Inicio: imágenes sin nombre visible + buscador ----
+        let homeNames = [];
+        const homeNorm = (t) => String(t).toLowerCase().replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+        function renderHomeGallery() {
+            const grid = document.getElementById('homeGalleryGrid');
+            if (!grid) return;
+            const input = document.getElementById('homeSearch');
+            const q = (input ? input.value : '').toLowerCase().trim().replace(/[-_]+/g, ' ');
+            const list = q ? homeNames.filter(n => homeNorm(n).includes(q)) : homeNames;
+            grid.innerHTML = list.length
+                ? list.map(n => {
+                    const src = CONFIG.HOME_FOLDER + '/' + encodeURIComponent(n);
+                    return `<a href="${src}" target="_blank" rel="noopener" class="dm-gallery-card block rounded-xl p-2 transition"><img src="${src}" loading="lazy" alt="" class="w-full aspect-square object-contain rounded-lg bg-gray-900"></a>`;
+                }).join('')
+                : '<p class="col-span-full text-center text-sm text-gray-500 py-6">No se encontraron diseños.</p>';
+        }
+        async function loadHomeGallery() {
+            if (!document.getElementById('homeGallery') || !CONFIG.HOME_FOLDER) return;
+            try { homeNames = await listImages(CONFIG.HOME_FOLDER); } catch (e) { homeNames = []; }
+            const wrap = document.getElementById('homeGallery');
+            if (!wrap) return;                       // el usuario ya cambió de sección
+            if (!homeNames.length) { wrap.classList.add('hidden'); return; }
+            wrap.classList.remove('hidden');
+            renderHomeGallery();
+        }
         function renderMenu() {
             const link = (it, cls, t) => {
                 const ic = it[3] ? `<i class="fa-solid ${it[3]} mr-2 ${t}"></i>` : '';
@@ -837,7 +868,7 @@ html,body{margin:0;min-height:100%;background:#0b0f19;color:#e5e7eb}
             else if (MOTOR_TOOL_ROUTES[label]) {
                 showMotorTool(label, MOTOR_TOOL_ROUTES[label]);
             }
-            else if (home) { box.innerHTML = WELCOME; startHomeCarousel(); }
+            else if (home) { box.innerHTML = WELCOME; startHomeCarousel(); loadHomeGallery(); }
             else if (!folder) box.innerHTML = note('<b class="text-gray-200">' + label + '</b> estará disponible muy pronto.');
             else {
                 box.innerHTML = note('Cargando diseños…');
