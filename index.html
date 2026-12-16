@@ -7,6 +7,7 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -794,7 +795,21 @@ html,body{margin:0;min-height:100%;background:#0b0f19;color:#e5e7eb}
             return m[1] + '/' + (location.pathname.split('/')[1] || location.hostname);
         }
         let galleryToken = 0;
+        let dmIndexPromise = null;
+        function loadDesignIndex() {
+            if (!dmIndexPromise) {
+                dmIndexPromise = fetch('designs-index.json', { cache: 'no-cache' })
+                    .then(r => r.ok ? r.json() : null)
+                    .then(j => (j && typeof j === 'object' && !Array.isArray(j)) ? j : null)
+                    .catch(() => null);
+            }
+            return dmIndexPromise;
+        }
         async function listImages(folder) {
+            // 1) Índice propio (designs-index.json): lo genera GitHub Actions y no tiene límite de consultas
+            const idx = await loadDesignIndex();
+            if (idx) return Array.isArray(idx[folder]) ? idx[folder] : [];
+            // 2) Si todavía no existe, se consulta la API de GitHub (límite: ~60 consultas por hora por conexión)
             const key = 'gl:' + folder;
             try { const c = sessionStorage.getItem(key); if (c) return JSON.parse(c); } catch (e) {}
             const repo = repoInfo();
